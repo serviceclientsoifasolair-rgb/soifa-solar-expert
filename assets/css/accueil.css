@@ -1,0 +1,19 @@
+/* SOIFA SOLAR EXPERT — page d'accueil des modules. */
+.accueil { max-width: 640px; margin: 0 auto; padding: 32px 16px 40px; text-align: center; }
+.accueil-logo { width: min(320px, 80%); height: auto; margin: 0 auto -18px; }
+.accueil-marque { font-size: .8rem; font-weight: 800; letter-spacing: .1em; color: var(--turquoise-texte); margin-top: 8px; }
+.accueil h1 { font-size: 1.6rem; margin: 10px 0 10px; color: var(--anthracite); }
+.accueil-intro { color: var(--texte-2); margin-bottom: 24px; }
+.modules { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; text-align: left; }
+.module {
+  display: grid; gap: 4px; padding: 20px; border-radius: var(--rayon); border: 1px solid var(--bord);
+  background: #fff; box-shadow: var(--ombre); text-decoration: none; color: inherit;
+}
+.module-actif { border-top: 4px solid var(--turquoise); }
+.module-actif:hover { box-shadow: var(--ombre-forte); }
+.module-num { font-size: .78rem; font-weight: 700; color: var(--turquoise-texte); text-transform: uppercase; letter-spacing: .06em; }
+.module-nom { font-size: 1.2rem; font-weight: 800; }
+.module-desc { color: var(--texte-2); }
+.module-action { margin-top: 10px; font-weight: 700; color: var(--vert); }
+.accueil-pied { margin-top: 32px; font-size: .85rem; color: var(--texte-2); }
+.accueil-pied strong { color: var(--vert); }

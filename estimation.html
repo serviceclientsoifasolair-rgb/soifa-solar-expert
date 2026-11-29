@@ -1,475 +1,81 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estimation de consommation – SoifaSolaïR</title>
-<meta name="description" content="Listez vos appareils et estimez votre consommation électrique journalière en kWh, puis envoyez le récapitulatif à SoifaSolaïR sur WhatsApp.">
-<meta name="theme-color" content="#1f5fa8">
-<style>
-  :root {
-    --vert: #3d9a3a;
-    --vert-fonce: #2e7d2c;
-    --bleu: #1f5fa8;
-    --bleu-clair: #e8f0fa;
-    --soleil: #f5a623;
-    --texte: #1d2733;
-    --texte-doux: #5b6776;
-    --bord: #d9e1ea;
-    --fond: #f4f7fa;
-    --carte: #ffffff;
-    --whatsapp: #25d366;
-    --whatsapp-fonce: #1da851;
-    --rayon: 14px;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.45;
-    color: var(--texte);
-    background: var(--fond);
-  }
-  .page { max-width: 720px; margin: 0 auto; padding: 16px 16px 120px; }
-
-  header { text-align: center; padding: 8px 0 4px; }
-  header img { width: 100%; max-width: 320px; height: auto; }
-  h1 { font-size: 1.35rem; margin: 12px 0 4px; color: var(--bleu); }
-  .intro { color: var(--texte-doux); margin: 0 0 16px; }
-
-  .carte {
-    background: var(--carte);
-    border: 1px solid var(--bord);
-    border-radius: var(--rayon);
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-  .carte h2 { font-size: 1.05rem; margin: 0 0 12px; }
-
-  label.champ { display: block; font-size: .85rem; color: var(--texte-doux); margin-bottom: 4px; }
-  input[type=text], input[type=number] {
-    width: 100%;
-    font: inherit;
-    font-size: 16px; /* évite le zoom auto sur iPhone */
-    padding: 10px 12px;
-    border: 1px solid var(--bord);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--texte);
-  }
-  input:focus { outline: 2px solid var(--bleu); outline-offset: 1px; border-color: var(--bleu); }
-
-  .grille-client { display: grid; gap: 10px; grid-template-columns: 1fr; }
-  @media (min-width: 520px) { .grille-client { grid-template-columns: 1fr 1fr; } }
-
-  /* Appareils */
-  .appareil {
-    border: 1px solid var(--bord);
-    border-left: 5px solid var(--vert);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 12px;
-    background: #fff;
-  }
-  .appareil.inactif { border-left-color: var(--bord); background: #fafbfc; }
-  .appareil-tete { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .appareil-tete .icone { font-size: 1.4rem; width: 32px; text-align: center; flex: none; }
-  .appareil-tete input[type=text] { font-weight: 600; padding: 8px 10px; }
-  .appareil-tete .nom-fixe { font-weight: 600; flex: 1; }
-  .btn-suppr {
-    flex: none; border: none; background: none; color: #b42318;
-    font-size: 1.3rem; padding: 4px 8px; cursor: pointer; border-radius: 8px;
-  }
-  .btn-suppr:focus-visible { outline: 2px solid #b42318; }
-
-  .grille-appareil { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
-  @media (min-width: 560px) { .grille-appareil { grid-template-columns: repeat(4, 1fr); } }
-
-  .stepper { display: flex; }
-  .stepper button {
-    flex: none; width: 40px; font-size: 1.2rem; border: 1px solid var(--bord);
-    background: var(--bleu-clair); color: var(--bleu); cursor: pointer;
-  }
-  .stepper button:first-child { border-radius: 10px 0 0 10px; border-right: none; }
-  .stepper button:last-child { border-radius: 0 10px 10px 0; border-left: none; }
-  .stepper input { border-radius: 0; text-align: center; padding-left: 4px; padding-right: 4px; -moz-appearance: textfield; }
-  .stepper input::-webkit-outer-spin-button,
-  .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-
-  .resultat-ligne {
-    margin-top: 10px; font-size: .9rem; color: var(--texte-doux);
-    display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  }
-  .resultat-ligne strong { color: var(--vert-fonce); font-size: 1rem; }
-  .aide { font-size: .8rem; color: var(--texte-doux); margin-top: 4px; }
-
-  .ajouts { display: flex; flex-wrap: wrap; gap: 8px; }
-  .btn-ajout {
-    font: inherit; font-size: .9rem; padding: 8px 12px; border-radius: 999px;
-    border: 1px dashed var(--bleu); background: #fff; color: var(--bleu); cursor: pointer;
-  }
-  .btn-ajout:hover { background: var(--bleu-clair); }
-
-  /* Récapitulatif */
-  .total {
-    background: linear-gradient(135deg, var(--bleu), #2a74c4);
-    color: #fff; border: none;
-  }
-  .total h2 { color: #fff; }
-  .chiffre { font-size: 2.4rem; font-weight: 800; line-height: 1.1; }
-  .chiffre small { font-size: 1rem; font-weight: 600; opacity: .9; }
-  .repartition { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
-  .repartition div { background: rgba(255,255,255,.14); border-radius: 10px; padding: 8px; text-align: center; }
-  .repartition span { display: block; font-size: .75rem; opacity: .9; }
-  .repartition b { font-size: 1.05rem; }
-  .note { font-size: .8rem; opacity: .9; margin: 12px 0 0; }
-
-  table.recap { width: 100%; border-collapse: collapse; font-size: .88rem; }
-  table.recap th, table.recap td { padding: 6px 4px; border-bottom: 1px solid var(--bord); text-align: left; }
-  table.recap td.n, table.recap th.n { text-align: right; white-space: nowrap; }
-  table.recap tfoot td { font-weight: 700; border-bottom: none; }
-  .vide { color: var(--texte-doux); font-style: italic; }
-
-  .btn-whatsapp {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%; font: inherit; font-size: 1.05rem; font-weight: 700;
-    padding: 15px 16px; border: none; border-radius: 12px; cursor: pointer;
-    background: var(--whatsapp); color: #fff; text-decoration: none;
-  }
-  .btn-whatsapp:hover { background: var(--whatsapp-fonce); }
-  .btn-whatsapp svg { width: 24px; height: 24px; flex: none; }
-  .barre-bas {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    background: rgba(255,255,255,.96); border-top: 1px solid var(--bord);
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  }
-  .barre-bas .contenu { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
-  .barre-bas .mini { flex: none; font-size: .8rem; color: var(--texte-doux); line-height: 1.2; }
-  .barre-bas .mini b { display: block; font-size: 1.1rem; color: var(--bleu); }
-  .barre-bas .btn-whatsapp { padding: 12px; font-size: .98rem; }
-
-  footer { text-align: center; font-size: .8rem; color: var(--texte-doux); margin-top: 20px; }
-  footer em { color: var(--vert-fonce); font-style: normal; font-weight: 600; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mon bilan énergétique – SOIFA SOLAR EXPERT</title>
+  <meta name="description" content="Réalisez en quelques minutes le bilan de vos besoins électriques (appareils, heures d'utilisation, consommation en kWh) et transmettez-le à SoifaSolaïR sur WhatsApp.">
+  <meta name="theme-color" content="#075E56">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFD600'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8' stroke='%23075E56' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/soifa.css">
+  <link rel="stylesheet" href="assets/css/estimation.css">
 </head>
 <body>
-<div class="page">
-  <header>
-    <img src="assets/logo-soifasolair.png" alt="SoifaSolaïR" width="800" height="125">
-    <h1>Estimez votre consommation électrique</h1>
-    <p class="intro">Indiquez vos appareils, leur puissance et combien d'heures ils fonctionnent le jour et la nuit. Nous calculons votre consommation journalière en kWh pour dimensionner votre installation solaire.</p>
+  <a class="lien-evitement" href="#etape">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="entete-contenu">
+      <a class="entete-marque" href="estimation.html" aria-label="SOIFA SOLAR EXPERT – Mon bilan énergétique, retour au début">
+        <!-- Logo officiel SoifaSolaïR, fichier original non modifié. Pour le mettre à jour, remplacer assets/img/logo-soifasolair.png. -->
+        <img class="entete-logo" id="logo" src="assets/img/logo-soifasolair.png" alt="SoifaSolaïR" width="2016" height="448">
+        <span class="entete-logo-texte" id="logo-texte" hidden>SoifaSolaïR</span>
+        <span class="entete-titre">
+          <strong>SOIFA SOLAR EXPERT</strong>
+          <span>Mon bilan énergétique</span>
+        </span>
+      </a>
+      <button type="button" class="btn-icone" id="btn-recommencer" aria-label="Recommencer : effacer cette estimation">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <span>Recommencer</span>
+      </button>
+    </div>
+    <nav class="progression-zone" aria-label="Étapes du bilan">
+      <ol class="progression" id="progression"></ol>
+    </nav>
   </header>
 
-  <section class="carte" aria-labelledby="titre-client">
-    <h2 id="titre-client">Vos coordonnées <span style="font-weight:400;color:var(--texte-doux);font-size:.85rem">(facultatif)</span></h2>
-    <div class="grille-client">
-      <div>
-        <label class="champ" for="client-nom">Nom</label>
-        <input type="text" id="client-nom" autocomplete="name" placeholder="Votre nom">
+  <main id="etape" class="etape" tabindex="-1">
+    <noscript>
+      <div class="alerte alerte-attention">
+        Cette application a besoin de JavaScript. Activez-le dans votre navigateur, ou contactez SoifaSolaïR sur WhatsApp au +33 7 45 01 69 13.
       </div>
-      <div>
-        <label class="champ" for="client-lieu">Ville / île</label>
-        <input type="text" id="client-lieu" placeholder="Ex. Moroni, Mutsamudu, Paris…">
-      </div>
-    </div>
-  </section>
+    </noscript>
+  </main>
 
-  <section class="carte" aria-labelledby="titre-appareils">
-    <h2 id="titre-appareils">Vos appareils</h2>
-    <p class="aide" style="margin:-6px 0 12px">Les puissances sont pré-remplies avec des valeurs courantes. Modifiez-les si vous connaissez la valeur exacte (indiquée sur l'étiquette de l'appareil, en watts « W »). Mettez la quantité à 0 si vous n'avez pas l'appareil.</p>
-    <div id="liste-appareils"></div>
-    <div class="ajouts" id="ajouts" aria-label="Ajouter un appareil"></div>
-  </section>
-
-  <section class="carte total" aria-live="polite" aria-labelledby="titre-total">
-    <h2 id="titre-total">Votre consommation estimée</h2>
-    <div class="chiffre"><span id="total-kwh">0</span> <small>kWh / jour</small></div>
-    <div class="repartition">
-      <div><span>Le jour</span><b id="total-jour">0 kWh</b></div>
-      <div><span>La nuit</span><b id="total-nuit">0 kWh</b></div>
-      <div><span>Puissance max.</span><b id="total-puissance">0 W</b></div>
-    </div>
-    <p class="note">La consommation de nuit est importante : c'est elle qui détermine la capacité des batteries. La puissance max. correspond à tous les appareils allumés en même temps.</p>
-  </section>
-
-  <section class="carte" aria-labelledby="titre-recap">
-    <h2 id="titre-recap">Récapitulatif</h2>
-    <div id="recap"></div>
-  </section>
-
-  <section class="carte">
-    <a class="btn-whatsapp" id="btn-whatsapp" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.24 9.42-9.45 9.42zm8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.68-1.49a11.32 11.32 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg>
-      Envoyer à SoifaSolaïR sur WhatsApp
-    </a>
-    <p class="aide" style="text-align:center;margin-top:8px">WhatsApp s'ouvre avec votre récapitulatif déjà rédigé. Il vous suffit d'appuyer sur « Envoyer ».</p>
-  </section>
-
-  <footer>
-    SoifaSolaïR SARL — énergie solaire et équipements professionnels, France – Comores.<br>
-    <em>Nous construisons. Nous équipons. Nous alimentons.</em>
+  <footer class="pied">
+    <p>SoifaSolaïR SARL — énergie solaire et équipements professionnels, France – Comores.</p>
+    <p class="slogan">Nous construisons. Nous équipons. Nous alimentons.</p>
   </footer>
-</div>
 
-<div class="barre-bas">
-  <div class="contenu">
-    <div class="mini">Total<b id="mini-total">0 kWh/j</b></div>
-    <a class="btn-whatsapp" id="btn-whatsapp-bas" href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+  <div class="barre-nav" id="barre-nav" hidden>
+    <div class="barre-nav-contenu">
+      <button type="button" class="btn btn-discret btn-precedent" id="btn-precedent" aria-label="Étape précédente">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Précédent</span>
+      </button>
+      <div class="nav-total" id="nav-total" aria-live="polite"></div>
+      <button type="button" class="btn btn-principal btn-suivant" id="btn-suivant" aria-describedby="nav-total">
+        <span id="btn-suivant-texte">Suivant</span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
   </div>
-</div>
 
-<script>
-(function () {
-  "use strict";
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="impression"></div>
 
-  var NUMERO_WHATSAPP = "33745016913"; // +33 7 45 01 69 13
-
-  // Valeurs indicatives courantes (W). Le client peut les modifier.
-  var MODELES = {
-    frigo:      { nom: "Réfrigérateur",  icone: "🧊", puissance: 150,  jour: 10, nuit: 8,  aide: "Le compresseur ne tourne pas en permanence : environ 18 h de fonctionnement réel sur 24 h." },
-    congel:     { nom: "Congélateur",    icone: "❄️", puissance: 200,  jour: 10, nuit: 8,  aide: "Même principe que le réfrigérateur : le moteur s'arrête et redémarre." },
-    tv:         { nom: "Télévision",     icone: "📺", puissance: 100,  jour: 3,  nuit: 3 },
-    ventilo:    { nom: "Ventilateur",    icone: "🌀", puissance: 60,   jour: 6,  nuit: 6 },
-    clim:       { nom: "Climatisation",  icone: "🌬️", puissance: 1200, jour: 4,  nuit: 4,  aide: "Un climatiseur 9000 BTU consomme environ 800 à 1000 W, un 12000 BTU environ 1100 à 1300 W." },
-    pompe:      { nom: "Pompe à eau",    icone: "💧", puissance: 750,  jour: 1,  nuit: 0,  aide: "Pompe de 1 CV ≈ 750 W, ½ CV ≈ 370 W." },
-    eclairage:  { nom: "Éclairage (ampoules LED)", icone: "💡", puissance: 10, jour: 0, nuit: 5, quantite: 8 },
-    autre:      { nom: "",               icone: "🔌", puissance: 100,  jour: 1,  nuit: 0,  libre: true }
-  };
-  var ORDRE_DEPART = ["frigo", "congel", "tv", "ventilo", "clim", "pompe", "eclairage"];
-  var BOUTONS_AJOUT = [
-    ["frigo", "+ Réfrigérateur"], ["congel", "+ Congélateur"], ["tv", "+ Télévision"],
-    ["ventilo", "+ Ventilateur"], ["clim", "+ Climatisation"], ["pompe", "+ Pompe"],
-    ["eclairage", "+ Éclairage"], ["autre", "+ Autre appareil"]
-  ];
-
-  var appareils = [];
-  var compteur = 0;
-
-  var $liste = document.getElementById("liste-appareils");
-  var $ajouts = document.getElementById("ajouts");
-
-  function nombre(v, min, max) {
-    var n = parseFloat(String(v).replace(",", "."));
-    if (!isFinite(n) || n < min) n = min;
-    if (max != null && n > max) n = max;
-    return n;
-  }
-  function fmt(n, dec) {
-    return n.toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-  }
-  function fmtKwh(wh) { return fmt(wh / 1000, wh >= 10000 ? 1 : 2); }
-
-  function creerAppareil(cle, quantite) {
-    var m = MODELES[cle];
-    var a = {
-      id: ++compteur,
-      cle: cle,
-      nom: m.nom,
-      icone: m.icone,
-      libre: !!m.libre,
-      aide: m.aide || "",
-      quantite: quantite != null ? quantite : (m.quantite || 1),
-      puissance: m.puissance,
-      jour: m.jour,
-      nuit: m.nuit
-    };
-    appareils.push(a);
-    return a;
-  }
-
-  function wh(a) { return a.quantite * a.puissance * (a.jour + a.nuit); }
-  function whJour(a) { return a.quantite * a.puissance * a.jour; }
-  function whNuit(a) { return a.quantite * a.puissance * a.nuit; }
-  function nomAffiche(a) { return (a.nom || "").trim() || "Autre appareil"; }
-
-  function champStepper(a, prop, libelle, pas, min, max, unite) {
-    var id = "a" + a.id + "-" + prop;
-    return '<div>' +
-      '<label class="champ" for="' + id + '">' + libelle + '</label>' +
-      '<div class="stepper">' +
-        '<button type="button" data-id="' + a.id + '" data-prop="' + prop + '" data-pas="' + (-pas) + '" aria-label="Diminuer ' + libelle + '">−</button>' +
-        '<input type="number" inputmode="decimal" id="' + id + '" data-id="' + a.id + '" data-prop="' + prop + '" value="' + a[prop] + '" min="' + min + '"' + (max != null ? ' max="' + max + '"' : '') + ' step="any" aria-label="' + libelle + (unite ? ' (' + unite + ')' : '') + '">' +
-        '<button type="button" data-id="' + a.id + '" data-prop="' + prop + '" data-pas="' + pas + '" aria-label="Augmenter ' + libelle + '">+</button>' +
-      '</div></div>';
-  }
-
-  function echapper(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
-  function rendreListe() {
-    var html = "";
-    appareils.forEach(function (a) {
-      var tete = a.libre
-        ? '<input type="text" data-id="' + a.id + '" data-prop="nom" value="' + echapper(a.nom) + '" placeholder="Nom de l\'appareil (ex. machine à laver)" aria-label="Nom de l\'appareil">'
-        : '<span class="nom-fixe">' + echapper(a.nom) + '</span>';
-      html += '<div class="appareil" id="app-' + a.id + '">' +
-        '<div class="appareil-tete"><span class="icone" aria-hidden="true">' + a.icone + '</span>' + tete +
-        '<button type="button" class="btn-suppr" data-suppr="' + a.id + '" aria-label="Retirer ' + echapper(nomAffiche(a)) + '">✕</button></div>' +
-        '<div class="grille-appareil">' +
-          champStepper(a, "quantite", "Quantité", 1, 0, 99, "") +
-          champStepper(a, "puissance", "Puissance (W)", a.puissance >= 500 ? 50 : 10, 0, 20000, "watts") +
-          champStepper(a, "jour", "Heures le jour", 1, 0, 12, "heures") +
-          champStepper(a, "nuit", "Heures la nuit", 1, 0, 12, "heures") +
-        '</div>' +
-        (a.aide ? '<p class="aide">' + echapper(a.aide) + '</p>' : '') +
-        '<div class="resultat-ligne"><span id="detail-' + a.id + '"></span><strong id="conso-' + a.id + '"></strong></div>' +
-      '</div>';
-    });
-    $liste.innerHTML = html || '<p class="vide">Aucun appareil. Ajoutez-en avec les boutons ci-dessous.</p>';
-    recalculer();
-  }
-
-  function recalculer() {
-    var total = 0, jour = 0, nuit = 0, pmax = 0;
-    appareils.forEach(function (a) {
-      var w = wh(a);
-      total += w; jour += whJour(a); nuit += whNuit(a);
-      pmax += a.quantite * a.puissance;
-      var $c = document.getElementById("conso-" + a.id);
-      var $d = document.getElementById("detail-" + a.id);
-      var $bloc = document.getElementById("app-" + a.id);
-      if ($c) $c.textContent = fmtKwh(w) + " kWh/jour";
-      if ($d) $d.textContent = a.quantite + " × " + fmt(a.puissance, 0) + " W × " + fmt(a.jour + a.nuit, 1).replace(",0", "") + " h";
-      if ($bloc) $bloc.classList.toggle("inactif", w === 0);
-    });
-    document.getElementById("total-kwh").textContent = fmtKwh(total);
-    document.getElementById("total-jour").textContent = fmtKwh(jour) + " kWh";
-    document.getElementById("total-nuit").textContent = fmtKwh(nuit) + " kWh";
-    document.getElementById("total-puissance").textContent = fmt(pmax, 0) + " W";
-    document.getElementById("mini-total").textContent = fmtKwh(total) + " kWh/j";
-    rendreRecap(total, jour, nuit, pmax);
-    majLienWhatsApp(total, jour, nuit, pmax);
-  }
-
-  function appareilsUtiles() {
-    return appareils.filter(function (a) { return wh(a) > 0; });
-  }
-
-  function rendreRecap(total, jour, nuit, pmax) {
-    var lignes = appareilsUtiles();
-    var $r = document.getElementById("recap");
-    if (!lignes.length) {
-      $r.innerHTML = '<p class="vide">Renseignez au moins un appareil pour voir le récapitulatif.</p>';
-      return;
-    }
-    var html = '<table class="recap"><thead><tr><th>Appareil</th><th class="n">Puiss.</th><th class="n">Jour / Nuit</th><th class="n">kWh/j</th></tr></thead><tbody>';
-    lignes.forEach(function (a) {
-      html += '<tr><td>' + a.quantite + ' × ' + echapper(nomAffiche(a)) + '</td>' +
-        '<td class="n">' + fmt(a.puissance, 0) + ' W</td>' +
-        '<td class="n">' + fmt(a.jour, 1).replace(",0", "") + ' h / ' + fmt(a.nuit, 1).replace(",0", "") + ' h</td>' +
-        '<td class="n">' + fmtKwh(wh(a)) + '</td></tr>';
-    });
-    html += '</tbody><tfoot><tr><td colspan="3">Total journalier</td><td class="n">' + fmtKwh(total) + '</td></tr></tfoot></table>';
-    $r.innerHTML = html;
-  }
-
-  function messageWhatsApp(total, jour, nuit, pmax) {
-    var nom = document.getElementById("client-nom").value.trim();
-    var lieu = document.getElementById("client-lieu").value.trim();
-    var l = [];
-    l.push("Bonjour SoifaSolaïR,");
-    l.push("");
-    l.push("Voici l'estimation de ma consommation électrique :");
-    if (nom) l.push("Nom : " + nom);
-    if (lieu) l.push("Lieu : " + lieu);
-    l.push("");
-    var lignes = appareilsUtiles();
-    if (lignes.length) {
-      lignes.forEach(function (a) {
-        l.push("• " + a.quantite + " × " + nomAffiche(a) + " – " + fmt(a.puissance, 0) + " W – " +
-          fmt(a.jour, 1).replace(",0", "") + " h jour / " + fmt(a.nuit, 1).replace(",0", "") + " h nuit = " +
-          fmtKwh(wh(a)) + " kWh/j");
-      });
-    } else {
-      l.push("(aucun appareil renseigné)");
-    }
-    l.push("");
-    l.push("Consommation totale : " + fmtKwh(total) + " kWh/jour");
-    l.push("  - dont le jour : " + fmtKwh(jour) + " kWh");
-    l.push("  - dont la nuit : " + fmtKwh(nuit) + " kWh");
-    l.push("Puissance max. (tout allumé) : " + fmt(pmax, 0) + " W");
-    l.push("");
-    l.push("Merci de me conseiller sur une installation solaire adaptée.");
-    return l.join("\n");
-  }
-
-  function majLienWhatsApp(total, jour, nuit, pmax) {
-    var url = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(messageWhatsApp(total, jour, nuit, pmax));
-    document.getElementById("btn-whatsapp").href = url;
-    document.getElementById("btn-whatsapp-bas").href = url;
-  }
-
-  function trouver(id) {
-    id = +id;
-    for (var i = 0; i < appareils.length; i++) if (appareils[i].id === id) return appareils[i];
-    return null;
-  }
-
-  var LIMITES = { quantite: [0, 99], puissance: [0, 20000], jour: [0, 12], nuit: [0, 12] };
-
-  // Saisie dans les champs
-  $liste.addEventListener("input", function (e) {
-    var t = e.target, a = trouver(t.dataset.id), p = t.dataset.prop;
-    if (!a || !p) return;
-    if (p === "nom") { a.nom = t.value; recalculer(); return; }
-    if (t.value === "") return; // laisser l'utilisateur effacer pour retaper
-    a[p] = nombre(t.value, LIMITES[p][0], LIMITES[p][1]);
-    recalculer();
-  });
-  $liste.addEventListener("change", function (e) {
-    var t = e.target, a = trouver(t.dataset.id), p = t.dataset.prop;
-    if (!a || !p || p === "nom") return;
-    a[p] = nombre(t.value, LIMITES[p][0], LIMITES[p][1]);
-    t.value = a[p];
-    recalculer();
-  });
-
-  // Boutons + / − et suppression
-  $liste.addEventListener("click", function (e) {
-    var b = e.target.closest("button");
-    if (!b) return;
-    if (b.dataset.suppr) {
-      appareils = appareils.filter(function (a) { return a.id !== +b.dataset.suppr; });
-      rendreListe();
-      return;
-    }
-    var a = trouver(b.dataset.id), p = b.dataset.prop;
-    if (!a || !p) return;
-    a[p] = nombre(Math.round((a[p] + parseFloat(b.dataset.pas)) * 10) / 10, LIMITES[p][0], LIMITES[p][1]);
-    document.getElementById("a" + a.id + "-" + p).value = a[p];
-    recalculer();
-  });
-
-  // Ajout d'appareils
-  BOUTONS_AJOUT.forEach(function (b) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-ajout";
-    btn.textContent = b[1];
-    btn.addEventListener("click", function () {
-      var a = creerAppareil(b[0], 1);
-      rendreListe();
-      var cible = document.getElementById("app-" + a.id);
-      if (cible) {
-        cible.scrollIntoView({ behavior: "smooth", block: "center" });
-        var champ = cible.querySelector(a.libre ? 'input[type=text]' : 'input[type=number]');
-        if (champ) champ.focus({ preventScroll: true });
-      }
-    });
-    $ajouts.appendChild(btn);
-  });
-
-  document.getElementById("client-nom").addEventListener("input", recalculer);
-  document.getElementById("client-lieu").addEventListener("input", recalculer);
-
-  ORDRE_DEPART.forEach(function (cle) { creerAppareil(cle); });
-  rendreListe();
-})();
-</script>
+  <!-- Modules communs -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/commun/format.js"></script>
+  <script src="assets/js/commun/dom.js"></script>
+  <script src="assets/js/commun/stockage.js"></script>
+  <!-- Module 01 : bilan énergétique -->
+  <script src="assets/js/estimation/catalogue.js"></script>
+  <script src="assets/js/estimation/calcul.js"></script>
+  <script src="assets/js/estimation/conseils.js"></script>
+  <script src="assets/js/estimation/message.js"></script>
+  <script src="assets/js/estimation/app.js"></script>
 </body>
 </html>

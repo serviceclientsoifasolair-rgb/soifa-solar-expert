@@ -1,0 +1,3 @@
+node_modules/
+tests/resultats-e2e.json
+.DS_Store
