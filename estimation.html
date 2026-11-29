@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mon bilan énergétique – SOIFA SOLAR EXPERT</title>
+  <meta name="description" content="Réalisez en quelques minutes le bilan de vos besoins électriques (appareils, heures d'utilisation, consommation en kWh) et transmettez-le à SoifaSolaïR sur WhatsApp.">
+  <meta name="theme-color" content="#075E56">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFD600'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8' stroke='%23075E56' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/soifa.css">
+  <link rel="stylesheet" href="assets/css/estimation.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#etape">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="entete-contenu">
+      <a class="entete-marque" href="estimation.html" aria-label="SOIFA SOLAR EXPERT – Mon bilan énergétique, retour au début">
+        <!-- Logo officiel SoifaSolaïR, fichier original non modifié. Pour le mettre à jour, remplacer assets/img/logo-soifasolair.png. -->
+        <img class="entete-logo" id="logo" src="assets/img/logo-soifasolair.png" alt="SoifaSolaïR" width="2016" height="448">
+        <span class="entete-logo-texte" id="logo-texte" hidden>SoifaSolaïR</span>
+        <span class="entete-titre">
+          <strong>SOIFA SOLAR EXPERT</strong>
+          <span>Mon bilan énergétique</span>
+        </span>
+      </a>
+      <button type="button" class="btn-icone" id="btn-recommencer" aria-label="Recommencer : effacer cette estimation">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <span>Recommencer</span>
+      </button>
+    </div>
+    <nav class="progression-zone" aria-label="Étapes du bilan">
+      <ol class="progression" id="progression"></ol>
+    </nav>
+  </header>
+
+  <main id="etape" class="etape" tabindex="-1">
+    <noscript>
+      <div class="alerte alerte-attention">
+        Cette application a besoin de JavaScript. Activez-le dans votre navigateur, ou contactez SoifaSolaïR sur WhatsApp au +33 7 45 01 69 13.
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="pied">
+    <p>SoifaSolaïR SARL — énergie solaire et équipements professionnels, France – Comores.</p>
+    <p class="slogan">Nous construisons. Nous équipons. Nous alimentons.</p>
+  </footer>
+
+  <div class="barre-nav" id="barre-nav" hidden>
+    <div class="barre-nav-contenu">
+      <button type="button" class="btn btn-discret btn-precedent" id="btn-precedent" aria-label="Étape précédente">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Précédent</span>
+      </button>
+      <div class="nav-total" id="nav-total" aria-live="polite"></div>
+      <button type="button" class="btn btn-principal btn-suivant" id="btn-suivant" aria-describedby="nav-total">
+        <span id="btn-suivant-texte">Suivant</span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="impression"></div>
+
+  <!-- Modules communs -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/commun/format.js"></script>
+  <script src="assets/js/commun/dom.js"></script>
+  <script src="assets/js/commun/stockage.js"></script>
+  <!-- Module 01 : bilan énergétique -->
+  <script src="assets/js/estimation/catalogue.js"></script>
+  <script src="assets/js/estimation/calcul.js"></script>
+  <script src="assets/js/estimation/conseils.js"></script>
+  <script src="assets/js/estimation/message.js"></script>
+  <script src="assets/js/estimation/app.js"></script>
+</body>
+</html>
