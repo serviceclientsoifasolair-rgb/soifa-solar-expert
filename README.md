@@ -90,7 +90,7 @@ Technologies : HTML5, CSS3, JavaScript natif, SVG. Aucune dépendance externe, a
 
 **Sur ordinateur :** ouvrir `estimation.html` dans un navigateur (double-clic).
 
-**Sur téléphone ou tablette :** utiliser le lien de prévisualisation privé fourni dans la Pull Request, ou l'une des méthodes de la section « Mise en ligne ».
+**Sur téléphone ou tablette :** ouvrir le lien de prévisualisation privé https://claude.ai/artifact/VMEkNrRhLDAd3ftXpMSTh5 (connecté au compte claude.ai du propriétaire), ou utiliser l'une des méthodes de la section « Mise en ligne ».
 
 **Tests automatisés :**
 

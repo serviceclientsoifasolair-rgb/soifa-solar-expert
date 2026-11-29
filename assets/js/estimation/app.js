@@ -279,6 +279,37 @@
     ui.toastMinuteur = setTimeout(function () { el.toast.classList.remove('visible'); }, 3200);
   }
 
+  /**
+   * Fenêtre de confirmation intégrée à la page (remplace window.confirm, désactivé dans
+   * certains navigateurs intégrés). action() n'est appelée que si le client confirme.
+   */
+  function confirmer(message, libelleOk, action) {
+    var retour = doc.activeElement;
+    var fermer = function () {
+      doc.removeEventListener('keydown', clavier, true);
+      if (fond.parentNode) fond.parentNode.removeChild(fond);
+      if (retour && retour.isConnected && retour.focus) retour.focus({ preventScroll: true });
+    };
+    var clavier = function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); fermer(); }
+      if (e.key === 'Tab') { // garder le focus dans la fenêtre
+        var b = [annuler, ok], i = b.indexOf(doc.activeElement);
+        e.preventDefault();
+        b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
+      }
+    };
+    var annuler = h('button', { type: 'button', class: 'btn btn-secondaire', 'data-confirmer': 'non', onclick: fermer }, 'Annuler');
+    var ok = h('button', { type: 'button', class: 'btn btn-danger-plein', 'data-confirmer': 'oui',
+      onclick: function () { fermer(); action(); } }, libelleOk);
+    var fond = h('div', { class: 'modale-fond', onclick: function (e) { if (e.target === fond) fermer(); } },
+      h('div', { class: 'modale', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'modale-texte' },
+        h('p', { id: 'modale-texte', class: 'modale-texte' }, message),
+        h('div', { class: 'modale-actions' }, annuler, ok)));
+    doc.body.appendChild(fond);
+    doc.addEventListener('keydown', clavier, true);
+    annuler.focus();
+  }
+
   function boutonEtape(n, texte, classe, icone) {
     return h('button', { type: 'button', class: 'btn ' + (classe || 'btn-secondaire'), 'data-action': 'vers-etape', 'data-etape': n },
       icone ? ic(icone) : null, texte);
@@ -553,15 +584,22 @@
 
   function basculerAppareil(cle) {
     var n = compte(cle);
+    var appliquer = function () {
+      effacerErreur();
+      majCatalogue();
+      sauvegarder();
+    };
     if (n === 0) {
       etat.appareils.push(nouvelAppareil(cle));
-    } else {
-      if (n > 1 && !W.confirm('Retirer les ' + n + ' lignes «\u00a0' + CAT.trouver(cle).nom + '\u00a0» de votre liste ?')) return;
-      etat.appareils = etat.appareils.filter(function (a) { return a.cle !== cle; });
+      appliquer();
+      return;
     }
-    effacerErreur();
-    majCatalogue();
-    sauvegarder();
+    var retirer = function () {
+      etat.appareils = etat.appareils.filter(function (a) { return a.cle !== cle; });
+      appliquer();
+    };
+    if (n > 1) confirmer('Retirer les ' + n + ' lignes «\u00a0' + CAT.trouver(cle).nom + '\u00a0» de votre liste ?', 'Retirer', retirer);
+    else retirer();
   }
 
   function ajouterPerso() {
@@ -851,7 +889,12 @@
     var i = indexAppareil(id);
     if (i < 0) return;
     var nom = C.nomAppareil(etat.appareils[i]);
-    if (!W.confirm('Supprimer «\u00a0' + nom + '\u00a0» de votre liste ?')) return;
+    confirmer('Supprimer «\u00a0' + nom + '\u00a0» de votre liste ?', 'Supprimer', function () { supprimerConfirme(id, nom); });
+  }
+
+  function supprimerConfirme(id, nom) {
+    var i = indexAppareil(id);
+    if (i < 0) return;
     etat.appareils.splice(i, 1);
     sauvegarder();
     rerendreListe();
@@ -1285,7 +1328,11 @@
   }
 
   function recommencer() {
-    if (!W.confirm('Effacer toute votre estimation et recommencer ? Les informations enregistrées sur cet appareil seront supprimées.')) return;
+    confirmer('Effacer toute votre estimation et recommencer ? Les informations enregistrées sur cet appareil seront supprimées.',
+      'Tout effacer', effacerTout);
+  }
+
+  function effacerTout() {
     clearTimeout(ui.minuteur);
     ST.effacer(CFG.cleStockage);
     etat = etatInitial();

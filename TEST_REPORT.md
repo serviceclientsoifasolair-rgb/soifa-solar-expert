@@ -8,7 +8,7 @@ Tous les résultats ci-dessous ont réellement été obtenus en exécutant les t
 | Suite | Commande | Résultat |
 |---|---|---|
 | Moteur de calcul, conseils, message, catalogue | `node tests/calcul.test.js` | **24 / 24 réussis** |
-| Parcours complet dans le navigateur | `node tests/e2e.test.js` | **21 / 21 réussis** |
+| Parcours complet dans le navigateur | `node tests/e2e.test.js` | **22 / 22 réussis** |
 | Audit d'accessibilité axe-core (WCAG 2.1 A et AA, 5 étapes, 390 px) | inclus dans `e2e` | **0 violation** |
 | Contrôle de sécurité du code (recherche statique) | voir § Sécurité | Conforme |
 
@@ -36,6 +36,7 @@ Réfrigérateur 150 W × (6 + 4) h = 1,50 ; congélateur coffre 120 W × 12 h = 
 - **Compatibilité `file://`** : l'application fonctionne ouverte directement depuis le disque (tous les tests sont exécutés ainsi).
 - **Logo** : fichier original fourni, 2016 × 448 px, empreinte SHA-256 `638fdbc5…e903c7` vérifiée.
 - **Copie du récapitulatif** : confirmée par un message à l'écran.
+- **Duplication et suppression** d'un appareil, avec la fenêtre de confirmation intégrée (annulation et validation) ; aucune boîte de dialogue native du navigateur n'est utilisée.
 
 ## Sécurité et confidentialité (contrôle statique)
 - `innerHTML` utilisé uniquement pour les icônes SVG (constantes internes) ; toutes les saisies passent par `textContent`. Test d'injection : `<img onerror>` dans une sauvegarde → aucune exécution, aucune balise créée.
@@ -51,6 +52,7 @@ Réfrigérateur 150 W × (6 + 4) h = 1,50 ; congélateur coffre 120 W × 12 h = 
 5. Boutons −/+ de 38 px à 360 px → 40 px minimum.
 6. Coupures typographiques (« 24 / 000 BTU », numéro de téléphone, guillemets) → espaces insécables.
 7. Logo redimensionné et recadré dans le prototype → remplacé par le fichier original non modifié.
+8. Confirmations par `window.confirm()`, bloquées dans les navigateurs intégrés (aperçu claude.ai, certaines applications) → fenêtre de confirmation intégrée à la page, accessible au clavier (Échap, Tab).
 
 ## Non testé automatiquement
 - Safari iOS, Firefox et les navigateurs Samsung (seul Chromium a été automatisé).

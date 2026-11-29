@@ -9,8 +9,9 @@ _Dernière mise à jour : 2026-11-29_
 | Module 01 — Bilan énergétique | **V1.0 terminée**, en attente de validation par SoifaSolaïR |
 | Branche | `feature/estimation-energetique-v1` |
 | Pull Request | Ouverte vers `main`, **non fusionnée** (validation requise) |
-| Tests | 24/24 moteur, 21/21 navigateur, 0 violation axe-core WCAG 2.1 AA ([TEST_REPORT.md](TEST_REPORT.md)) |
+| Tests | 24/24 moteur, 22/22 navigateur, 0 violation axe-core WCAG 2.1 AA ([TEST_REPORT.md](TEST_REPORT.md)) |
 | Mise en ligne publique | **Non faite** : en attente d'autorisation |
+| Prévisualisation privée | Artifact claude.ai privé (visible uniquement par le propriétaire du compte) : https://claude.ai/artifact/VMEkNrRhLDAd3ftXpMSTh5 |
 | PR #1 (premier prototype) | Remplacée par cette version ; peut être fermée après validation |
 
 ## Décisions prises
@@ -33,6 +34,7 @@ _Dernière mise à jour : 2026-11-29_
 7. **Puissance simultanée** : somme simple des appareils cochés (toutes unités comprises), hors pointes de démarrage. Ce n'est pas un dimensionnement d'onduleur.
 8. Le logo original pèse 291 Ko (2016 × 448 px). Une version allégée pour le web pourrait accélérer le chargement sur réseau lent, mais seulement si SoifaSolaïR fournit ou approuve une telle version.
 9. Langue unique : français.
+10. **Aperçu claude.ai** : le cadre de prévisualisation bloque l'impression (`window.print()`). Le bouton « Imprimer ou enregistrer en PDF » ne fonctionne donc que dans l'application réellement hébergée ou ouverte dans un navigateur. La sauvegarde locale de l'aperçu est propre à claude.ai.
 
 ## Prochaines étapes proposées
 1. Le responsable teste le parcours complet sur Android et sur tablette (lien de prévisualisation privé).

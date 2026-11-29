@@ -14,9 +14,10 @@ Branche `feature/estimation-energetique-v1`, en attente de validation (non fusio
 - Étape 4 : tableau de bord (8 indicateurs), graphique jour/nuit, répartition par catégorie, classement des appareils les plus énergivores, conseils à règles explicites, hypothèses, avertissement technique.
 - Étape 5 : coordonnées (champs facultatifs signalés), aperçu du message, lien WhatsApp vers +33 7 45 01 69 13 (format condensé automatique pour les listes longues).
 - Sauvegarde locale avec reprise, réinitialisation, copie du récapitulatif, impression et PDF.
+- Fenêtre de confirmation intégrée (suppression, retrait multiple, réinitialisation), au lieu de `window.confirm()`.
 - Page d'accueil `index.html` (registre des modules).
 - Architecture modulaire : `assets/js/commun/` réutilisable et un dossier par module.
-- Tests : 24 tests du moteur (Node) et 21 tests de bout en bout (Chromium), plus un audit d'accessibilité axe-core.
+- Tests : 24 tests du moteur (Node) et 22 tests de bout en bout (Chromium), plus un audit d'accessibilité axe-core.
 - Documentation : README, CLAUDE.md, ROADMAP, PROJECT_STATUS, TEST_REPORT, captures d'écran et exemple de PDF.
 
 ### Remplacé

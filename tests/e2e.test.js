@@ -49,7 +49,7 @@ async function nouvellePage(options) {
   page.bloquees = bloquees;
   page.on('pageerror', (e) => page.erreurs.push('Erreur JS : ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error') page.erreurs.push('Console : ' + m.text()); });
-  page.on('dialog', (d) => d.accept());
+  page.on('dialog', (d) => { page.erreurs.push('Boîte de dialogue native inattendue : ' + d.message()); d.dismiss(); });
   await page.goto(URL_APP);
   return page;
 }
@@ -214,6 +214,23 @@ async function scenarioTests123(p) {
     assert.strictEqual(await p.locator('#client-nom').getAttribute('aria-invalid'), 'true');
     await p.context().close();
   });
+  await test('Duplication puis suppression d\u2019un appareil (confirmation intégrée)', async () => {
+    const p = await nouvellePage();
+    await etape1(p);
+    await p.click('[data-cle=television]');
+    await suivant(p);
+    const id = await carteId(p, 'television');
+    await p.click(`[data-carte="${id}"] [data-action=dupliquer]`);
+    assert.strictEqual((await etat(p)).appareils.length, 2);
+    assert.ok((await etat(p)).appareils[1].nom.includes('(copie)'));
+    await p.click(`[data-carte="${id}"] [data-action=supprimer]`);
+    await p.click('[data-confirmer=oui]');
+    const e = await etat(p);
+    assert.strictEqual(e.appareils.length, 1);
+    assert.ok(e.appareils[0].nom.includes('(copie)'));
+    assert.strictEqual(p.erreurs.length, 0, p.erreurs.join('\n'));
+    await p.context().close();
+  });
   await test('Périodes modifiées : 05:30–19:00 → maximum 13,5 h le jour et 10,5 h la nuit', async () => {
     const p = await nouvellePage();
     await etape1(p);
@@ -253,6 +270,11 @@ async function scenarioTests123(p) {
     assert.strictEqual(e.client.nom, 'Client Test', 'nom conservé avec consentement');
     assert.ok((await p.locator('#message-apercu').innerText()).includes('Nom : Client Test'));
     await p.click('[data-action=effacer-tout]');
+    assert.ok(await p.locator('.modale[role=alertdialog]').isVisible(), 'confirmation intégrée affichée');
+    await p.click('[data-confirmer=non]');
+    assert.strictEqual(await etapeCourante(p), 5, 'annulation : rien n\u2019est effacé');
+    await p.click('[data-action=effacer-tout]');
+    await p.click('[data-confirmer=oui]');
     const stocke = await p.evaluate(() => localStorage.getItem('soifa-solar-expert:bilan-energetique:v1'));
     assert.strictEqual(stocke, null, 'stockage effacé');
     assert.strictEqual(await etapeCourante(p), 1);

@@ -47,7 +47,7 @@ Un futur module N = une page `<nom>.html` + `assets/js/<nom>/` + `assets/css/<no
 
 ```bash
 node tests/calcul.test.js     # 24 tests, aucune dépendance
-node tests/e2e.test.js        # 21 tests navigateur (Playwright ; axe-core facultatif via AXE_PATH)
+node tests/e2e.test.js        # 22 tests navigateur (Playwright ; axe-core facultatif via AXE_PATH)
 CAPTURES=1 node tests/e2e.test.js   # régénère docs/captures/
 ```
 
