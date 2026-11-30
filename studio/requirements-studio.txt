@@ -1,0 +1,10 @@
+# SOIFASOLAÏR AI CREATIVE STUDIO V3.0 — dépendances Python testées le 30/11/2026 (Python 3.13, CPU)
+numpy==2.5.3
+pillow>=12.2        # moviepy annonce <12 mais fonctionne (testé) ; pdfplumber exige >=12.2
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+mediapipe==1.2.3
+moviepy==2.2.1
+pydub==0.25.1
+audioop-lts         # requis par pydub sous Python 3.13
+bpy==5.3.0          # Blender 5.3 en module Python (Cycles CPU + OpenImageDenoise)
