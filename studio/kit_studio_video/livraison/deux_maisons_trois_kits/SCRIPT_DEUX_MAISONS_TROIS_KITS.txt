@@ -1,0 +1,106 @@
+SCRIPT — « DEUX MAISONS, TROIS KITS » — SoifaSolaïR
+Style : Aurore de verre (100 % animé) · 1080×1920 · 30 i/s · durée 03:04.14
+Voix : Cartesia 2f8e82c4-cb94-4e6d-8b6a-29bf58ceb60a · fr-FR · vitesse 0,90 (via Speko)
+
+Structure : ouverture de marque → accroche → 4 chapitres → bénéfice → message de marque → coordonnées → fin S'abonner / J'aime / Partager
+
+SCÈNES
+  00:00.00 → 00:08.21  intro
+  00:08.21 → 00:15.88  hook
+  00:15.88 → 00:23.29  c1
+  00:23.29 → 00:31.70  maisonA
+  00:31.70 → 00:39.75  maisonB
+  00:39.75 → 00:47.04  courbes
+  00:47.04 → 00:53.01  c2
+  00:53.01 → 00:58.33  kva
+  00:58.33 → 01:04.02  kwh
+  01:04.02 → 01:10.08  nuitA
+  01:10.08 → 01:17.39  jourB
+  01:17.39 → 01:24.30  ecart
+  01:24.30 → 01:32.56  c3
+  01:32.56 → 01:41.13  cache
+  01:41.13 → 01:48.35  prix
+  01:48.35 → 01:54.74  c4
+  01:54.74 → 02:03.34  visite
+  02:03.34 → 02:14.43  devis
+  02:14.43 → 02:20.64  benefice
+  02:20.64 → 02:28.78  marque
+  02:28.78 → 02:51.29  contact
+  02:51.29 → 03:04.14  abo
+
+VOIX OFF (texte envoyé au moteur → texte affiché en sous-titres)
+[00:01.10 – 00:07.11] v01
+   VOIX  : Aujourd'hui : deux maisons identiques, trois kits identiques… et pourtant, une seule bonne réponse.
+   ÉCRAN : Aujourd'hui : deux maisons identiques, trois kits identiques… et pourtant, une seule bonne réponse.
+[00:08.66 – 00:13.98] v02
+   VOIX  : Même puissance. Même batterie. Trois prix différents. Alors… lequel choisir ?
+   ÉCRAN : Même puissance. Même batterie. Trois prix différents. Alors… lequel choisir ?
+[00:16.33 – 00:22.49] v03
+   VOIX  : Chapitre un. Voici deux maisons identiques : même surface, mêmes pièces, même toiture.
+   ÉCRAN : Chapitre un. Voici deux maisons identiques : même surface, mêmes pièces, même toiture.
+[00:23.74 – 00:30.90] v04
+   VOIX  : Dans la première, la famille part tôt le matin et rentre le soir. Presque tout se consomme après le coucher du soleil.
+   ÉCRAN : Dans la première, la famille part tôt le matin et rentre le soir. Presque tout se consomme après le coucher du soleil.
+[00:32.15 – 00:38.95] v05
+   VOIX  : Dans la seconde, on travaille à la maison : congélateur pour le commerce, climatisation, pompe à eau… en pleine journée.
+   ÉCRAN : Dans la seconde, on travaille à la maison : congélateur pour le commerce, climatisation, pompe à eau… en pleine journée.
+[00:40.20 – 00:45.14] v06
+   VOIX  : Mêmes murs… mais deux courbes de consommation complètement différentes.
+   ÉCRAN : Mêmes murs… mais deux courbes de consommation complètement différentes.
+[00:47.49 – 00:52.21] v07
+   VOIX  : Chapitre deux. Sur la fiche, on lit : onze kVA, vingt kilowattheures.
+   ÉCRAN : Chapitre deux. Sur la fiche, on lit : 11 kVA, 20 kWh.
+[00:53.46 – 00:57.53] v08
+   VOIX  : Les kVA, c'est la puissance : combien d'appareils peuvent tourner en même temps.
+   ÉCRAN : Les kVA, c'est la puissance : combien d'appareils peuvent tourner en même temps.
+[00:58.78 – 01:03.22] v09
+   VOIX  : Les kilowattheures, c'est l'énergie stockée : pendant combien de temps la batterie tient.
+   ÉCRAN : Les kilowattheures, c'est l'énergie stockée : pendant combien de temps la batterie tient.
+[01:04.47 – 01:09.28] v10
+   VOIX  : Pour la première maison, c'est la batterie qui compte : elle doit tenir toute la nuit.
+   ÉCRAN : Pour la première maison, c'est la batterie qui compte : elle doit tenir toute la nuit.
+[01:10.53 – 01:16.59] v11
+   VOIX  : Pour la seconde, ce sont la puissance et les panneaux : tout tourne en même temps, en plein soleil.
+   ÉCRAN : Pour la seconde, ce sont la puissance et les panneaux : tout tourne en même temps, en plein soleil.
+[01:17.84 – 01:22.41] v12
+   VOIX  : Le même kit peut donc être trop grand pour l'une… et trop juste pour l'autre.
+   ÉCRAN : Le même kit peut donc être trop grand pour l'une… et trop juste pour l'autre.
+[01:24.75 – 01:31.76] v13
+   VOIX  : Chapitre trois. Trois kits affichent exactement les mêmes chiffres. Pourtant, leurs prix ne sont pas les mêmes.
+   ÉCRAN : Chapitre trois. Trois kits affichent exactement les mêmes chiffres. Pourtant, leurs prix ne sont pas les mêmes.
+[01:33.01 – 01:40.33] v14
+   VOIX  : Ce que la fiche ne montre pas : la qualité des composants, les protections, le câblage, l'installation… et le suivi.
+   ÉCRAN : Ce que la fiche ne montre pas : la qualité des composants, les protections, le câblage, l'installation… et le suivi.
+[01:41.58 – 01:46.45] v15
+   VOIX  : Le moins cher n'est pas toujours une économie. Et le plus cher n'est pas toujours le bon choix pour vous.
+   ÉCRAN : Le moins cher n'est pas toujours une économie. Et le plus cher n'est pas toujours le bon choix pour vous.
+[01:48.80 – 01:53.94] v16
+   VOIX  : Chapitre quatre. La bonne méthode, c'est l'étude de votre besoin réel.
+   ÉCRAN : Chapitre quatre. La bonne méthode, c'est l'étude de votre besoin réel.
+[01:55.19 – 02:02.54] v17
+   VOIX  : Chez Souafa Solaire, nos ingénieurs visitent votre chantier, listent vos appareils et vos horaires, puis dessinent votre plan électrique.
+   ÉCRAN : Chez SoifaSolaïR, nos ingénieurs visitent votre chantier, listent vos appareils et vos horaires, puis dessinent votre plan électrique.
+[02:03.80 – 02:12.93] v18
+   VOIX  : Vous recevez un devis unique, sans surprise. Et un seul interlocuteur pour la fourniture, l'installation, l'entretien et le suivi.
+   ÉCRAN : Vous recevez un devis unique, sans surprise. Et un seul interlocuteur pour la fourniture, l'installation, l'entretien et le suivi.
+[02:14.88 – 02:19.84] v19
+   VOIX  : Résultat : vous payez pour ce dont vous avez vraiment besoin. Ni plus… ni moins.
+   ÉCRAN : Résultat : vous payez pour ce dont vous avez vraiment besoin. Ni plus… ni moins.
+[02:21.09 – 02:27.38] v20
+   VOIX  : Nos partenaires Solis et Deye, notre propre stock de matériel, et une réponse en moins de vingt-quatre heures.
+   ÉCRAN : Nos partenaires Solis et Deye, notre propre stock de matériel, et une réponse en moins de 24 h.
+[02:29.23 – 02:35.61] v21
+   VOIX  : Demandez votre étude ou votre devis : sur WhatsApp, par téléphone aux Comores, par e-mail, ou sur notre site.
+   ÉCRAN : Demandez votre étude ou votre devis : sur WhatsApp, par téléphone aux Comores, par e-mail, ou sur notre site.
+[02:38.86 – 02:43.29] v22
+   VOIX  : Notre présence remplace votre absence. Cent pour cent confiance.
+   ÉCRAN : Notre présence remplace votre absence. 100 % confiance.
+[02:44.84 – 02:49.69] v00
+   VOIX  : Groupe Souafa Solaire. Nous construisons. Nous équipons. Nous alimentons.
+   ÉCRAN : Groupe SoifaSolaïR. Nous construisons. Nous équipons. Nous alimentons.
+[02:51.74 – 03:01.54] v23
+   VOIX  : Vous n'êtes pas encore abonné ? Abonnez-vous, aimez et partagez pour aider les autres. Ici, on vous apprend le solaire… pour ne plus vous faire avoir.
+   ÉCRAN : Vous n'êtes pas encore abonné ? Abonnez-vous, aimez et partagez pour aider les autres. Ici, on vous apprend le solaire… pour ne plus vous faire avoir.
+
+MENTIONS À L'ÉCRAN : « SIMULATION » (profils de consommation, écart besoin/kit), « ILLUSTRATION » (jauges, réservoir, prix, conversation WhatsApp).
+PRIX : les montants n'ont pas été fournis → étiquettes « € / €€ / €€€ » + mention « illustration ». Renseigner PRIX dans film.py puis relancer render.sh pour la version chiffrée (KMF + €).
