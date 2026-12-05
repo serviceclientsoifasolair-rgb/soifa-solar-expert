@@ -42,3 +42,7 @@ Calcul : `calcul_13x10_5.py` → `resultats_13x10_5.json` ; plan : `plan_13x10_5
 - Variante « grand côté dans la pente » (8 rangées de 4, rangées le long des 13 m) : la marge de 500 mm est respectée (1,706 m / 0,644 m), mais le passage est impossible et il faut 153,4 m de rails.
 - Les autres dispositions (rangées de 16, ou 8 rangées de 4 avec le grand côté dans le sens des 13 m) dépassent la toiture.
 Vocabulaire commun avec Design Pro : « grand côté sens longueur » / « grand côté dans la pente ».
+
+## Harmonisation avec Design Pro (consignes du PDG, soir du 05/12/2026)
+0,02 m entre panneaux d'une même chaîne · **0,10 m entre deux chaînes** (« petit espace », valeur à confirmer par le PDG) · 0,60 m de passage entre les chaînes 2 et 3 · rails dépassant de 0,10 m à chaque bout.
+Disposition recommandée sur 13 × 10,50 m : champ 9,212 m (sens 10,50 m) × 10,328 m (sens 13 m) ; marges de 0,644 m et de 1,336 m de chaque côté → **la marge de 500 mm est respectée partout**. Rails : 8 × 9,412 m = **75,3 m**.
