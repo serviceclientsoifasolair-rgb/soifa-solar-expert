@@ -1,0 +1,5 @@
+parts/
+audio/
+frames/
+vo_raw/
+__pycache__/

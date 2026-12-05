@@ -1,0 +1,63 @@
+{
+  "qc_video_karim": {
+    "ok": true,
+    "detail": {
+      "verdict": "OK",
+      "problemes": [],
+      "lufs": -16.18,
+      "crete_dbtp": -1.97,
+      "duree": 64.6
+    },
+    "secondes": 14.8
+  },
+  "soustitres_srt_vtt": {
+    "ok": true,
+    "detail": "31 sous-titres, max 34 car.",
+    "secondes": 0.5
+  },
+  "export_multiformat": {
+    "ok": true,
+    "detail": {
+      "karim_amina_16x9.mp4": "OK",
+      "karim_amina_1x1.mp4": "OK",
+      "karim_amina_4x5.mp4": "OK"
+    },
+    "secondes": 146.7
+  },
+  "photo2video_detourage": {
+    "ok": true,
+    "detail": {
+      "taille_detouree": [
+        387,
+        887
+      ],
+      "qc": [
+        "pas de piste audio"
+      ]
+    },
+    "secondes": 16.6
+  },
+  "vfx_texte_derriere_personne_et_visages": {
+    "ok": true,
+    "detail": {
+      "visages_detectes": 0,
+      "remarque": "mécanique testée ; à valider sur une vraie vidéo avec présentateur"
+    },
+    "secondes": 5.7
+  },
+  "remotion_intro": {
+    "ok": true,
+    "detail": {
+      "largeur": 1080,
+      "hauteur": 1080,
+      "ips": 30.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "duree": 5.06,
+      "audio": true,
+      "audio_codec": "aac",
+      "audio_hz": 48000
+    },
+    "secondes": 7.7
+  }
+}

@@ -1,0 +1,30 @@
+SCRIPT — « Karim & Amina » (test 1 minute) — SoifaSolaïR
+Style : Ardoise & corail (cartes blanches, gros chiffres, exemples illustratifs) · 1080×1920 · 30 i/s · 01:04.60
+Voix : Cartesia 2f8e82c4-cb94-4e6d-8b6a-29bf58ceb60a · fr-FR · 0,90 (Speko). La dernière phrase reprend la fin d'abonnement de « Deux maisons, trois kits ».
+
+[00:01.00 – 00:06.07] w0
+   VOIX  : Deux maisons identiques. Le même kit solaire. Est-ce vraiment le bon choix pour les deux ?
+   ÉCRAN : Deux maisons identiques. Le même kit solaire. Est-ce vraiment le bon choix pour les deux ?
+[00:07.17 – 00:13.16] w1
+   VOIX  : Prenons un exemple. Chez Karim, la famille rentre le soir : presque tout se consomme la nuit.
+   ÉCRAN : Prenons un exemple. Chez Karim, la famille rentre le soir : presque tout se consomme la nuit.
+[00:14.27 – 00:20.06] w2
+   VOIX  : Chez Amina, l'épicerie tourne toute la journée : congélateur et climatisation, en plein soleil.
+   ÉCRAN : Chez Amina, l'épicerie tourne toute la journée : congélateur et climatisation, en plein soleil.
+[00:21.16 – 00:26.28] w3
+   VOIX  : Karim a besoin d'une batterie qui tient la nuit. Amina, de puissance et de panneaux.
+   ÉCRAN : Karim a besoin d'une batterie qui tient la nuit. Amina, de puissance et de panneaux.
+[00:27.38 – 00:32.97] w4
+   VOIX  : Et trois kits aux mêmes chiffres peuvent avoir trois prix différents. Le prix seul ne suffit pas.
+   ÉCRAN : Et trois kits aux mêmes chiffres peuvent avoir trois prix différents. Le prix seul ne suffit pas.
+[00:34.07 – 00:44.18] w5
+   VOIX  : Chez Souafa Solaire : un, nos ingénieurs étudient votre besoin. Deux, un devis unique, sans surprise. Trois, l'installation et le suivi.
+   ÉCRAN : Chez SoifaSolaïR : un, nos ingénieurs étudient votre besoin. Deux, un devis unique, sans surprise. Trois, l'installation et le suivi.
+[00:45.58 – 00:48.90] w6
+   VOIX  : Écrivez-nous sur WhatsApp : réponse en moins de vingt-quatre heures.
+   ÉCRAN : Écrivez-nous sur WhatsApp : réponse en moins de 24 h.
+[00:52.60 – 01:02.40] w7
+   VOIX  : Vous n'êtes pas encore abonné ? Abonnez-vous, aimez et partagez pour aider les autres. Ici, on vous apprend le solaire… pour ne plus vous faire avoir.
+   ÉCRAN : Vous n'êtes pas encore abonné ? Abonnez-vous, aimez et partagez pour aider les autres. Ici, on vous apprend le solaire… pour ne plus vous faire avoir.
+
+Karim et Amina sont des prénoms d'exemple (mention « EXEMPLE » + « exemple illustratif » à l'écran). Prix affichés « € / €€ / €€€ » (illustration) tant que les montants ne sont pas fournis.
