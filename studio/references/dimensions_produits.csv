@@ -1,0 +1,9 @@
+reference_catalogue;produit;modele_fabricant;largeur_mm;hauteur_mm;profondeur_mm;poids_kg;montage;statut;source_officielle;fichier_local;note
+SFS-01C-07;Batterie Deye SE-G5.1 Pro-B;SE-G5.1 Pro-B;440;133;540;45 (approx.);Rack 19 pouces (armoire profondeur ≥ 600 mm);VÉRIFIÉ;https://au.deyeinverter.com/deyeinverter/2026/01/16/DeyeSE-G5.1Pro-BSeries_Brochure20251119AUV1.0.pdf;fiches/DeyeSE-G5.1Pro-BSeries_Brochure20251119AUV1.0.pdf;51,2 V – 100 Ah – 5,12 kWh par module
+SFS-01C-02;Onduleur hybride Deye SG06 (triphasé 3 à 8 kW);SUN-3/4/5/6/8K-SG06LP3-EU-CM2;334;545;220;20,8 à 21,9 selon puissance;Mural;VÉRIFIÉ (si le modèle vendu est la version triphasée LP3);https://www.deyeinverter.com/deyeinverter/2026/06/25/BDatasheetSUN-3-8K-SG06LP3-EU-CM220260625en.pdf;fiches/BDatasheetSUN-3-8K-SG06LP3-EU-CM220260625en.pdf;Dimensions hors connecteurs et pattes
+SFS-01C-02;Onduleur hybride Deye SG06 (monophasé 7 à 12 kW);SUN-7/7.6/8/10/12K-SG06LP1-EU-CM3;340;580;234;24,6 à 24,9 selon puissance;Mural;VÉRIFIÉ (si le modèle vendu est la version monophasée LP1);https://www.deyeinverter.com/deyeinverter/2026/09/14/BDatasheetSUN-7-12K-SG06LP1-EU-CM320260911en.pdf;fiches/BDatasheetSUN-7-12K-SG06LP1-EU-CM320260911en.pdf;Dimensions hors connecteurs et pattes
+*;Panneaux photovoltaïques;À FOURNIR;;;;;;À CONFIRMER;;;Aucune référence de panneau dans le catalogue v19 : modèle exact requis
+*;Onduleurs Solis (SFS-01B-xx);À FOURNIR;;;;;;À CONFIRMER;;;Le catalogue ne donne pas les références exactes (ex. série S6) : modèle exact requis
+*;Autres batteries Deye (SFS-01C-06, 08 à 18);À FOURNIR;;;;;;À CONFIRMER;;;Noms génériques dans le catalogue : modèle exact requis
+*;Coffrets AC/DC;À FOURNIR;;;;;;À CONFIRMER;;;Sur mesure selon projet ou référence du fabricant
+*;Construction (murs, pièces, toitures, locaux);SUR MESURE;;;;;;SAISIE UTILISATEUR;;;Aucune valeur figée : saisie selon chaque projet
