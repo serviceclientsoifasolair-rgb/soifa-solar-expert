@@ -1,0 +1,10 @@
+{
+  "_note": "Registre des extraits de rushes utilisés : fichier, seconde de début, seconde de fin, vidéo. Ne jamais réutiliser un extrait déjà listé.",
+  "videos": {
+    "deux_maisons_trois_kits": {
+      "date": "2026-11-30",
+      "type": "100 % animé",
+      "extraits_rushes": []
+    }
+  }
+}
