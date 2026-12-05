@@ -1,0 +1,197 @@
+[
+ {
+  "n": "1",
+  "orientation": "Portrait",
+  "rangees": 4,
+  "par_rangee": 8,
+  "champ_long": 9.212,
+  "champ_prof": 9.588,
+  "champ_prof_passage": 10.168,
+  "toit_min_500": [
+   10.212,
+   10.588
+  ],
+  "toit_min_300": [
+   9.812,
+   10.188
+  ],
+  "rails_m": 73.7,
+  "chaines": "1 chaîne = 1 rangée de 8",
+  "sens": {
+   "rangées // 13 m": {
+    "rentre": true,
+    "marge_le_long": 1.894,
+    "marge_en_travers": 0.456,
+    "conforme_500": false,
+    "passage_ok_500": false,
+    "marge_en_travers_avec_passage": 0.166
+   },
+   "rangées // 10,5 m": {
+    "rentre": true,
+    "marge_le_long": 0.644,
+    "marge_en_travers": 1.706,
+    "conforme_500": true,
+    "passage_ok_500": true,
+    "marge_en_travers_avec_passage": 1.416
+   }
+  },
+  "surface_min_500": 108.12,
+  "surface_min_300": 99.96
+ },
+ {
+  "n": "2",
+  "orientation": "Portrait",
+  "rangees": 8,
+  "par_rangee": 4,
+  "champ_long": 4.596,
+  "champ_prof": 19.196,
+  "champ_prof_passage": 19.776,
+  "toit_min_500": [
+   5.596,
+   20.196
+  ],
+  "toit_min_300": [
+   5.196,
+   19.796
+  ],
+  "rails_m": 73.54,
+  "chaines": "1 chaîne = 2 rangées entières de 4",
+  "sens": {
+   "rangées // 13 m": {
+    "rentre": false,
+    "marge_le_long": 4.202,
+    "marge_en_travers": -4.348,
+    "conforme_500": false,
+    "passage_ok_500": false,
+    "marge_en_travers_avec_passage": -4.638
+   },
+   "rangées // 10,5 m": {
+    "rentre": false,
+    "marge_le_long": 2.952,
+    "marge_en_travers": -3.098,
+    "conforme_500": false,
+    "passage_ok_500": false,
+    "marge_en_travers_avec_passage": -3.388
+   }
+  },
+  "surface_min_500": 113.02,
+  "surface_min_300": 102.86
+ },
+ {
+  "n": "3",
+  "orientation": "Portrait",
+  "rangees": 2,
+  "par_rangee": 16,
+  "champ_long": 18.444,
+  "champ_prof": 4.784,
+  "champ_prof_passage": 5.364,
+  "toit_min_500": [
+   19.444,
+   5.784
+  ],
+  "toit_min_300": [
+   19.044,
+   5.384
+  ],
+  "rails_m": 73.78,
+  "chaines": "1 rangée de 16 = 2 chaînes de 8 côte à côte",
+  "sens": {
+   "rangées // 13 m": {
+    "rentre": false,
+    "marge_le_long": -2.722,
+    "marge_en_travers": 2.858,
+    "conforme_500": false,
+    "passage_ok_500": false,
+    "marge_en_travers_avec_passage": 2.568
+   },
+   "rangées // 10,5 m": {
+    "rentre": false,
+    "marge_le_long": -3.972,
+    "marge_en_travers": 4.108,
+    "conforme_500": false,
+    "passage_ok_500": false,
+    "marge_en_travers_avec_passage": 3.818
+   }
+  },
+  "surface_min_500": 112.46,
+  "surface_min_300": 102.53
+ },
+ {
+  "n": "4",
+  "orientation": "Paysage",
+  "rangees": 8,
+  "par_rangee": 4,
+  "champ_long": 9.588,
+  "champ_prof": 9.212,
+  "champ_prof_passage": 9.792,
+  "toit_min_500": [
+   10.588,
+   10.212
+  ],
+  "toit_min_300": [
+   10.188,
+   9.812
+  ],
+  "rails_m": 153.41,
+  "chaines": "1 chaîne = 2 rangées entières de 4",
+  "sens": {
+   "rangées // 13 m": {
+    "rentre": true,
+    "marge_le_long": 1.706,
+    "marge_en_travers": 0.644,
+    "conforme_500": true,
+    "passage_ok_500": false,
+    "marge_en_travers_avec_passage": 0.354
+   },
+   "rangées // 10,5 m": {
+    "rentre": true,
+    "marge_le_long": 0.456,
+    "marge_en_travers": 1.894,
+    "conforme_500": false,
+    "passage_ok_500": false,
+    "marge_en_travers_avec_passage": 1.604
+   }
+  },
+  "surface_min_500": 108.12,
+  "surface_min_300": 99.96
+ },
+ {
+  "n": "5",
+  "orientation": "Paysage",
+  "rangees": 4,
+  "par_rangee": 8,
+  "champ_long": 19.196,
+  "champ_prof": 4.596,
+  "champ_prof_passage": 5.176,
+  "toit_min_500": [
+   20.196,
+   5.596
+  ],
+  "toit_min_300": [
+   19.796,
+   5.196
+  ],
+  "rails_m": 153.57,
+  "chaines": "1 chaîne = 1 rangée de 8",
+  "sens": {
+   "rangées // 13 m": {
+    "rentre": false,
+    "marge_le_long": -3.098,
+    "marge_en_travers": 2.952,
+    "conforme_500": false,
+    "passage_ok_500": false,
+    "marge_en_travers_avec_passage": 2.662
+   },
+   "rangées // 10,5 m": {
+    "rentre": false,
+    "marge_le_long": -4.348,
+    "marge_en_travers": 4.202,
+    "conforme_500": false,
+    "passage_ok_500": false,
+    "marge_en_travers_avec_passage": 3.912
+   }
+  },
+  "surface_min_500": 113.02,
+  "surface_min_300": 102.86
+ }
+]

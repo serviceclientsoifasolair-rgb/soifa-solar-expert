@@ -35,3 +35,10 @@ Plan : `plan_recommande_disposition1.png`. Variante sans passage : disposition 4
 - Tensions des chaînes de 8 en série (Voc à froid, Vmp) par rapport à la plage MPPT et à la tension maximale des Growatt SPE 10000ES : à contrôler avec les deux fiches techniques.
 - Rails : longueur nette, sans débords, éclisses ni chutes ; prévoir les fixations selon la charpente, l'exposition au vent et les instructions du fabricant.
 - Charge sur la toiture (32 × 33,5 kg = 1 072 kg, plus les rails), ombrages, orientation, obstacles et règles locales de distance aux rives.
+
+## Mise à jour — toiture confirmée de 13 m × 10,50 m (local 12 × 10 m, une pente vers la largeur, débord de 0,50 m aux pignons)
+Calcul : `calcul_13x10_5.py` → `resultats_13x10_5.json` ; plan : `plan_13x10_5_recommande.png`. Mêmes règles qu'au-dessus (joints de 20 mm, marges 0,5 / 0,3 m, passage de 600 mm). Cotes mesurées dans le plan du toit (rampant).
+- **Disposition recommandée (grand côté du panneau dans le sens des 13 m, rangées de 8 le long du côté de 10,50 m, donc dans la pente)** : champ 9,212 m × 9,588 m. Marges de 0,644 m de chaque côté dans le sens des 10,50 m et de 1,706 m dans le sens des 13 m. **La marge de 500 mm est respectée partout.** Le passage de 600 mm est possible entre les rangées 2 et 3 (il reste 1,416 m aux extrémités). Rails : 73,7 m nets.
+- Variante « grand côté dans la pente » (8 rangées de 4, rangées le long des 13 m) : la marge de 500 mm est respectée (1,706 m / 0,644 m), mais le passage est impossible et il faut 153,4 m de rails.
+- Les autres dispositions (rangées de 16, ou 8 rangées de 4 avec le grand côté dans le sens des 13 m) dépassent la toiture.
+Vocabulaire commun avec Design Pro : « grand côté sens longueur » / « grand côté dans la pente ».
