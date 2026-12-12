@@ -1,0 +1,50 @@
+{
+  "_avertissement": "PROJET FICTIF de démonstration et de test. Matériels SYNTHÉTIQUES (aucune référence commerciale réelle). Irradiation à remplacer par PVGIS / Global Solar Atlas pour un vrai projet.",
+  "projet": {"id": "SS-2026-000", "type_projet": "commerce", "lieu": "fictif"},
+  "general": {
+    "heure_debut_solaire": {"valeur": 7, "statut": "ESTIMÉ", "source": "hypothèse"},
+    "heure_fin_solaire": {"valeur": 17, "statut": "ESTIMÉ", "source": "hypothèse"},
+    "marge_onduleur": {"valeur": 0.2, "statut": "ESTIMÉ", "source": "réserve unique sur pointe probable"}
+  },
+  "pv": {
+    "hsp_moyenne_h": {"valeur": 5.0, "statut": "À VÉRIFIER", "source": "valeur d'exemple — remplacer par PVGIS"},
+    "hsp_defavorable_h": {"valeur": 3.5, "statut": "À VÉRIFIER", "source": "valeur d'exemple — mois le plus défavorable PVGIS"},
+    "pr": {"valeur": 0.75, "statut": "ESTIMÉ", "source": "chaleur, salissures, câbles, MPPT, onduleur"},
+    "t_cellule_min_c": {"valeur": 15, "statut": "ESTIMÉ", "source": "matin frais"},
+    "t_cellule_max_c": {"valeur": 70, "statut": "ESTIMÉ", "source": "toiture tôle, plein soleil"}
+  },
+  "batterie": {
+    "dod": {"valeur": 0.9, "statut": "ESTIMÉ", "source": "LiFePO4, à confirmer fiche"},
+    "rendement_conversion": {"valeur": 0.92, "statut": "ESTIMÉ", "source": "décharge batterie → AC"},
+    "f_temperature": {"valeur": 0.97, "statut": "ESTIMÉ", "source": "local chaud"},
+    "f_vieillissement": {"valeur": 0.9, "statut": "ESTIMÉ", "source": "fin de vie de dimensionnement"},
+    "reserve": {"valeur": 0.1, "statut": "ESTIMÉ", "source": "réserve de sécurité"},
+    "rendement_aller_retour": {"valeur": 0.9, "statut": "ESTIMÉ", "source": "charge + décharge, côté PV"}
+  },
+  "variantes": [
+    {
+      "nom": "A — économique fiable", "scenario": "normal", "n_serie": 5, "nuits_autonomie": 1,
+      "module": {"reference": "MODULE-SYNTH-550", "pmax_w": 550, "voc_v": 49.9, "vmp_v": 41.9, "isc_a": 14.0,
+                 "imp_a": 13.13, "coef_voc_pct": -0.26, "coef_vmp_pct": -0.34, "coef_isc_pct": 0.048,
+                 "longueur_m": 2.278, "largeur_m": 1.134},
+      "mppt": {"v_dc_max": 500, "v_mppt_min": 120, "v_mppt_max": 450, "v_demarrage": 150,
+               "i_entree_max_a": 18, "isc_max_a": 22},
+      "onduleur": {"reference": "OND-HYB-SYNTH-6K", "p_nominale_kw": 6, "s_nominale_kva": 6, "phases": 1,
+                   "surcharge_kva": 12, "duree_surcharge_s": 5, "rendement": 0.95, "p_pv_max_kw": 8, "nb_mppt": 2},
+      "batterie": {"reference": "BAT-LFP-SYNTH-5K", "tension_nominale_v": 51.2, "capacite_ah": 100,
+                   "tension_min_v": 44.8, "courant_continu_max_a": 100, "dod_max": 0.9, "n_max_parallele": 8}
+    },
+    {
+      "nom": "B — équilibrée", "scenario": "intensif", "n_serie": 5, "nuits_autonomie": 1,
+      "module": {"reference": "MODULE-SYNTH-550", "pmax_w": 550, "voc_v": 49.9, "vmp_v": 41.9, "isc_a": 14.0,
+                 "imp_a": 13.13, "coef_voc_pct": -0.26, "coef_vmp_pct": -0.34, "coef_isc_pct": 0.048,
+                 "longueur_m": 2.278, "largeur_m": 1.134},
+      "mppt": {"v_dc_max": 500, "v_mppt_min": 120, "v_mppt_max": 450, "v_demarrage": 150,
+               "i_entree_max_a": 18, "isc_max_a": 22},
+      "onduleur": {"reference": "OND-HYB-SYNTH-8K", "p_nominale_kw": 8, "s_nominale_kva": 8, "phases": 1,
+                   "surcharge_kva": 16, "duree_surcharge_s": 5, "rendement": 0.95, "p_pv_max_kw": 10.4, "nb_mppt": 2},
+      "batterie": {"reference": "BAT-LFP-SYNTH-5K", "tension_nominale_v": 51.2, "capacite_ah": 100,
+                   "tension_min_v": 44.8, "courant_continu_max_a": 100, "dod_max": 0.9, "n_max_parallele": 8}
+    }
+  ]
+}

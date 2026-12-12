@@ -1,0 +1,6 @@
+# MODÈLE D'INVENTAIRE — SOIFASOLAÏR ENGINEERING 360 (séparateur « ; », décimales « , » acceptées)
+# puissance_w vide => calculée depuis puissance_va × pf ou U × I × pf (pf OBLIGATOIRE, jamais d'invention).
+# heures_* = durée de marche par jour ; taux_marche = part réelle de consommation (compresseur) ; 1 si durée déjà équivalente.
+# plages = heures d'usage « 08-12|18-23 » (« 20-06 » traverse minuit) ; facteur_demarrage = appel/nominal (fiche ou mesure).
+# confiance : CONFIRMÉ | CALCULÉ | ESTIMÉ | À VÉRIFIER ; source = document, page, date ou photo d'étiquette.
+designation;reference;quantite;puissance_w;puissance_va;pf;tension_v;phase;courant_a;heures_modere;heures_normal;heures_intensif;taux_marche;plages;facteur_demarrage;k_simultaneite;source;confiance

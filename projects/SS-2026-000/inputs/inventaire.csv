@@ -1,0 +1,11 @@
+# PROJET FICTIF DE DÉMONSTRATION ET DE TEST — aucune donnée client réelle. Valeurs ESTIMÉES pour l'exemple.
+# Colonnes : voir templates/inventaire.csv. Séparateur « ; ». Durées en heures/jour. Plages « HH-HH|HH-HH ».
+designation;reference;quantite;puissance_w;puissance_va;pf;tension_v;phase;courant_a;heures_modere;heures_normal;heures_intensif;taux_marche;plages;facteur_demarrage;k_simultaneite;source;confiance
+Réfrigérateur vitrine;FICTIF-REF-01;1;150;;0,8;230;mono;;24;24;24;0,4;00-24;5;1;exemple synthétique;ESTIMÉ
+Congélateur coffre;FICTIF-CONG-01;1;200;;0,8;230;mono;;24;24;24;0,5;00-24;5;1;exemple synthétique;ESTIMÉ
+Éclairage LED;FICTIF-LED-10;8;10;;0,9;230;mono;;6;7;8;1;18-24|00-02;;1;exemple synthétique;ESTIMÉ
+Ventilateur;FICTIF-VENT-60;2;60;;0,9;230;mono;;8;10;12;1;08-20;;1;exemple synthétique;ESTIMÉ
+Climatiseur 12 000 BTU/h;FICTIF-CLIM-12;1;;;0,9;230;mono;5;4;6;8;0,7;12-16|20-24;3;1;plaque fictive 5 A (BTU/h = froid, pas électrique);À VÉRIFIER
+Téléviseur;FICTIF-TV-80;1;80;;0,9;230;mono;;4;5;6;1;18-24;;1;exemple synthétique;ESTIMÉ
+Chargeurs téléphones;FICTIF-CHG;4;10;;0,6;230;mono;;3;4;5;1;18-23;;1;exemple synthétique;ESTIMÉ
+Pompe de surface;FICTIF-POMPE-750;1;750;;0,8;230;mono;;0,5;1;1,5;1;07-09;;1;exemple synthétique;À VÉRIFIER

@@ -1,0 +1,4 @@
+# NOMENCLATURE DE KIT — partie technique (sans prix). Les prix vont dans chiffrage.csv (INTERNE).
+# categorie : pv | onduleur | batterie | bms | armoire | fixation | protection_pv | protection_batterie | protection_reseau | distribution | parafoudre | cable_ac | cable_dc | cable_pe | connectique | terre | surveillance | etiquetage | documentation | reserve
+# fourni_par : SoifaSolaïR | travaux_locaux | client | exclu
+ligne;categorie;designation;reference;quantite;unite;caracteristique_cle;justification_calcul;fourni_par;statut_reference

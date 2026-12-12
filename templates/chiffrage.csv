@@ -1,0 +1,3 @@
+# CHIFFRAGE — DOCUMENT INTERNE CONFIDENTIEL. Ne jamais copier dans client/ ni dans un ticket GitHub.
+# Dimensions EMBALLÉES en mètres. statut_dimensions : MESURÉ | DÉCLARÉ | ESTIMÉ. Change daté obligatoire.
+ligne;designation;fournisseur;quantite;prix_unitaire_devise;devise;taux_change;date_change;incoterm;longueur_m;largeur_m;hauteur_m;poids_brut_kg;statut_dimensions;delai_jours;garantie

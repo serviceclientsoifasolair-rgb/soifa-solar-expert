@@ -1,0 +1,10 @@
+# Données clients, registre, coffre des originaux : JAMAIS dans ce dépôt (public)
+donnees/
+*.sqlite
+*.sqlite-journal
+projects/SS-*/
+!projects/SS-2026-000/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env

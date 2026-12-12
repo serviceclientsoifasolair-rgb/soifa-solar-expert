@@ -1,0 +1,702 @@
+{
+ "scenarios": {
+  "modere": {
+   "energie_jour_kwh": 8.993,
+   "energie_diurne_kwh": 4.144,
+   "energie_nocturne_kwh": 4.849,
+   "profil_horaire_kwh": [
+    0.21999999999999997,
+    0.21999999999999997,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.3475,
+    0.4275,
+    0.24,
+    0.24,
+    0.24,
+    0.60225,
+    0.60225,
+    0.60225,
+    0.60225,
+    0.24,
+    0.24,
+    0.37733333333333335,
+    0.37733333333333335,
+    0.6595833333333333,
+    0.6595833333333333,
+    0.6595833333333333,
+    0.6355833333333333
+   ],
+   "controle_somme_profil": true
+  },
+  "normal": {
+   "energie_jour_kwh": 11.257,
+   "energie_diurne_kwh": 5.4235,
+   "energie_nocturne_kwh": 5.8335,
+   "profil_horaire_kwh": [
+    0.22999999999999998,
+    0.22999999999999998,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.5349999999999999,
+    0.635,
+    0.25999999999999995,
+    0.25999999999999995,
+    0.25999999999999995,
+    0.803375,
+    0.803375,
+    0.803375,
+    0.803375,
+    0.25999999999999995,
+    0.25999999999999995,
+    0.42866666666666664,
+    0.42866666666666664,
+    0.8720416666666667,
+    0.8720416666666667,
+    0.8720416666666667,
+    0.8400416666666667
+   ],
+   "controle_somme_profil": true
+  },
+  "intensif": {
+   "energie_jour_kwh": 13.521,
+   "energie_diurne_kwh": 6.702999999999999,
+   "energie_nocturne_kwh": 6.818000000000001,
+   "profil_horaire_kwh": [
+    0.24,
+    0.24,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.15999999999999998,
+    0.7224999999999999,
+    0.8425,
+    0.27999999999999997,
+    0.27999999999999997,
+    0.27999999999999997,
+    1.0045,
+    1.0045,
+    1.0045,
+    1.0045,
+    0.27999999999999997,
+    0.27999999999999997,
+    0.48,
+    0.48,
+    1.0845,
+    1.0845,
+    1.0845,
+    1.0445
+   ],
+   "controle_somme_profil": true
+  }
+ },
+ "alertes": [
+  "Facteur de démarrage absent (À VÉRIFIER par fiche ou pince à mesure d'appel) : Pompe de surface"
+ ],
+ "puissances": {
+  "enveloppe_max_kw": 2.455,
+  "enveloppe_max_kva": 2.9027777777777777,
+  "pointe_probable_kw": 1.585,
+  "pointe_probable_kva": 1.8319444444444446,
+  "heure_pointe": 20,
+  "demarrage_kw": 3.655,
+  "demarrage_kva": 4.131944444444445,
+  "moteur_dimensionnant": "Climatiseur 12 000 BTU/h",
+  "moteurs_sans_facteur_demarrage": [
+   "Pompe de surface"
+  ],
+  "puissance_horaire_kw": [
+   0.43,
+   0.43,
+   0.35,
+   0.35,
+   0.35,
+   0.35,
+   0.35,
+   1.1,
+   1.22,
+   0.47,
+   0.47,
+   0.47,
+   1.505,
+   1.505,
+   1.505,
+   1.505,
+   0.47,
+   0.47,
+   0.67,
+   0.67,
+   1.585,
+   1.585,
+   1.585,
+   1.545
+  ]
+ },
+ "variantes": [
+  {
+   "nom": "A — économique fiable",
+   "libelle": "",
+   "pv": {
+    "module": "MODULE-SYNTH-550",
+    "n_modules": 10,
+    "kwc": 5.5,
+    "kwc_min_calcule": 3.174711111111111,
+    "e_pv_requise_kwh": 11.905166666666666,
+    "production_moyenne_kwh": 20.625,
+    "production_defavorable_kwh": 14.4375,
+    "couverture_moyenne": 1.732441097002702,
+    "couverture_defavorable": 1.2127087679018913,
+    "surface_m2": 29.707397999999998,
+    "n_strings": 2,
+    "strings_par_mppt": 1,
+    "string": {
+     "n_serie": 5,
+     "n_parallele": 1,
+     "voc_froid_v": 255.98700000000002,
+     "vmp_chaud_v": 177.44650000000001,
+     "vmp_froid_v": 216.623,
+     "isc_corrige_a": 14.3024,
+     "imp_total_a": 13.13,
+     "puissance_stc_w": 2750,
+     "controles": [
+      {
+       "controle": "Voc à froid ≤ tension DC max",
+       "ok": true,
+       "valeur": 255.98700000000002,
+       "limite": 500
+      },
+      {
+       "controle": "Vmp à chaud ≥ MPPT min",
+       "ok": true,
+       "valeur": 177.44650000000001,
+       "limite": 120
+      },
+      {
+       "controle": "Vmp à froid ≤ MPPT max",
+       "ok": true,
+       "valeur": 216.623,
+       "limite": 450
+      },
+      {
+       "controle": "Vmp à chaud ≥ tension de démarrage",
+       "ok": true,
+       "valeur": 177.44650000000001,
+       "limite": 150
+      },
+      {
+       "controle": "Imp ≤ courant d'entrée max",
+       "ok": true,
+       "valeur": 13.13,
+       "limite": 18
+      },
+      {
+       "controle": "Isc corrigé ≤ Isc max admissible",
+       "ok": true,
+       "valeur": 14.3024,
+       "limite": 22
+      }
+     ],
+     "conforme": true,
+     "fusibles_string": "non requis en général pour ≤ 2 strings en parallèle — confirmer notice"
+    }
+   },
+   "batterie": {
+    "module": "BAT-LFP-SYNTH-5K",
+    "n_modules": 2,
+    "e_nominale_kwh": 10.24,
+    "e_utile_ac_kwh": 6.661730304,
+    "e_nominale_requise_kwh": 8.96689557728454,
+    "autonomie_nuit_h": 15.987695938287478,
+    "couverture_nuit": 1.1419782813062485,
+    "bms": {
+     "courant_dc_a": 140.97744360902257,
+     "courant_admissible_a": 180.0,
+     "ok": true,
+     "alertes": []
+    }
+   },
+   "onduleur": {
+    "reference": "OND-HYB-SYNTH-6K",
+    "controles": [
+     {
+      "controle": "P nominale ≥ pointe probable (kW)",
+      "ok": true,
+      "valeur": 1.902,
+      "limite": 6,
+      "statut": "OK"
+     },
+     {
+      "controle": "S nominale ≥ pointe probable (kVA)",
+      "ok": true,
+      "valeur": 2.1983333333333333,
+      "limite": 6,
+      "statut": "OK"
+     },
+     {
+      "controle": "Surcharge ≥ démarrage (kVA)",
+      "ok": true,
+      "valeur": 4.131944444444445,
+      "limite": 12,
+      "statut": "OK"
+     },
+     {
+      "controle": "Puissance PV ≤ maximum admissible (kWc)",
+      "ok": true,
+      "valeur": 5.5,
+      "limite": 8,
+      "statut": "OK"
+     }
+    ],
+    "conforme": true,
+    "bloquant": false
+   },
+   "conforme": true
+  },
+  {
+   "nom": "B — équilibrée",
+   "libelle": "",
+   "pv": {
+    "module": "MODULE-SYNTH-550",
+    "n_modules": 10,
+    "kwc": 5.5,
+    "kwc_min_calcule": 3.807614814814815,
+    "e_pv_requise_kwh": 14.278555555555556,
+    "production_moyenne_kwh": 20.625,
+    "production_defavorable_kwh": 14.4375,
+    "couverture_moyenne": 1.4444738418918812,
+    "couverture_defavorable": 1.011131689324317,
+    "surface_m2": 29.707397999999998,
+    "n_strings": 2,
+    "strings_par_mppt": 1,
+    "string": {
+     "n_serie": 5,
+     "n_parallele": 1,
+     "voc_froid_v": 255.98700000000002,
+     "vmp_chaud_v": 177.44650000000001,
+     "vmp_froid_v": 216.623,
+     "isc_corrige_a": 14.3024,
+     "imp_total_a": 13.13,
+     "puissance_stc_w": 2750,
+     "controles": [
+      {
+       "controle": "Voc à froid ≤ tension DC max",
+       "ok": true,
+       "valeur": 255.98700000000002,
+       "limite": 500
+      },
+      {
+       "controle": "Vmp à chaud ≥ MPPT min",
+       "ok": true,
+       "valeur": 177.44650000000001,
+       "limite": 120
+      },
+      {
+       "controle": "Vmp à froid ≤ MPPT max",
+       "ok": true,
+       "valeur": 216.623,
+       "limite": 450
+      },
+      {
+       "controle": "Vmp à chaud ≥ tension de démarrage",
+       "ok": true,
+       "valeur": 177.44650000000001,
+       "limite": 150
+      },
+      {
+       "controle": "Imp ≤ courant d'entrée max",
+       "ok": true,
+       "valeur": 13.13,
+       "limite": 18
+      },
+      {
+       "controle": "Isc corrigé ≤ Isc max admissible",
+       "ok": true,
+       "valeur": 14.3024,
+       "limite": 22
+      }
+     ],
+     "conforme": true,
+     "fusibles_string": "non requis en général pour ≤ 2 strings en parallèle — confirmer notice"
+    }
+   },
+   "batterie": {
+    "module": "BAT-LFP-SYNTH-5K",
+    "n_modules": 3,
+    "e_nominale_kwh": 15.36,
+    "e_utile_ac_kwh": 9.992595456,
+    "e_nominale_requise_kwh": 10.480208116212566,
+    "autonomie_nuit_h": 20.51867650102669,
+    "couverture_nuit": 1.465619750073335,
+    "bms": {
+     "courant_dc_a": 187.9699248120301,
+     "courant_admissible_a": 270.0,
+     "ok": true,
+     "alertes": []
+    }
+   },
+   "onduleur": {
+    "reference": "OND-HYB-SYNTH-8K",
+    "controles": [
+     {
+      "controle": "P nominale ≥ pointe probable (kW)",
+      "ok": true,
+      "valeur": 1.902,
+      "limite": 8,
+      "statut": "OK"
+     },
+     {
+      "controle": "S nominale ≥ pointe probable (kVA)",
+      "ok": true,
+      "valeur": 2.1983333333333333,
+      "limite": 8,
+      "statut": "OK"
+     },
+     {
+      "controle": "Surcharge ≥ démarrage (kVA)",
+      "ok": true,
+      "valeur": 4.131944444444445,
+      "limite": 16,
+      "statut": "OK"
+     },
+     {
+      "controle": "Puissance PV ≤ maximum admissible (kWc)",
+      "ok": true,
+      "valeur": 5.5,
+      "limite": 10.4,
+      "statut": "OK"
+     }
+    ],
+    "conforme": true,
+    "bloquant": false
+   },
+   "conforme": true
+  }
+ ],
+ "synthese": {
+  "type_projet": "commerce",
+  "energie_jour_kwh_normal": 11.257,
+  "energie_jour_kwh_modere": 8.993,
+  "energie_jour_kwh_intensif": 13.521,
+  "pointe_probable_kw": 1.585,
+  "pointe_probable_kva": 1.8319444444444446,
+  "demarrage_kva": 4.131944444444445,
+  "enveloppe_max_kw": 2.455
+ },
+ "inventaire": [
+  {
+   "designation": "Réfrigérateur vitrine",
+   "quantite": 1,
+   "puissance_w": 150.0,
+   "pf": 0.8,
+   "heures": {
+    "modere": 24.0,
+    "normal": 24.0,
+    "intensif": 24.0
+   },
+   "taux_marche": 0.4,
+   "energie_normal_kwh": 1.44,
+   "origine_puissance": "saisie",
+   "source": "exemple synthétique",
+   "confiance": "ESTIMÉ"
+  },
+  {
+   "designation": "Congélateur coffre",
+   "quantite": 1,
+   "puissance_w": 200.0,
+   "pf": 0.8,
+   "heures": {
+    "modere": 24.0,
+    "normal": 24.0,
+    "intensif": 24.0
+   },
+   "taux_marche": 0.5,
+   "energie_normal_kwh": 2.4,
+   "origine_puissance": "saisie",
+   "source": "exemple synthétique",
+   "confiance": "ESTIMÉ"
+  },
+  {
+   "designation": "Éclairage LED",
+   "quantite": 8,
+   "puissance_w": 10.0,
+   "pf": 0.9,
+   "heures": {
+    "modere": 6.0,
+    "normal": 7.0,
+    "intensif": 8.0
+   },
+   "taux_marche": 1.0,
+   "energie_normal_kwh": 0.56,
+   "origine_puissance": "saisie",
+   "source": "exemple synthétique",
+   "confiance": "ESTIMÉ"
+  },
+  {
+   "designation": "Ventilateur",
+   "quantite": 2,
+   "puissance_w": 60.0,
+   "pf": 0.9,
+   "heures": {
+    "modere": 8.0,
+    "normal": 10.0,
+    "intensif": 12.0
+   },
+   "taux_marche": 1.0,
+   "energie_normal_kwh": 1.2,
+   "origine_puissance": "saisie",
+   "source": "exemple synthétique",
+   "confiance": "ESTIMÉ"
+  },
+  {
+   "designation": "Climatiseur 12 000 BTU/h",
+   "quantite": 1,
+   "puissance_w": 1035.0,
+   "pf": 0.9,
+   "heures": {
+    "modere": 4.0,
+    "normal": 6.0,
+    "intensif": 8.0
+   },
+   "taux_marche": 0.7,
+   "energie_normal_kwh": 4.347,
+   "origine_puissance": "U × I × pf",
+   "source": "plaque fictive 5 A (BTU/h = froid, pas électrique)",
+   "confiance": "À VÉRIFIER"
+  },
+  {
+   "designation": "Téléviseur",
+   "quantite": 1,
+   "puissance_w": 80.0,
+   "pf": 0.9,
+   "heures": {
+    "modere": 4.0,
+    "normal": 5.0,
+    "intensif": 6.0
+   },
+   "taux_marche": 1.0,
+   "energie_normal_kwh": 0.4,
+   "origine_puissance": "saisie",
+   "source": "exemple synthétique",
+   "confiance": "ESTIMÉ"
+  },
+  {
+   "designation": "Chargeurs téléphones",
+   "quantite": 4,
+   "puissance_w": 10.0,
+   "pf": 0.6,
+   "heures": {
+    "modere": 3.0,
+    "normal": 4.0,
+    "intensif": 5.0
+   },
+   "taux_marche": 1.0,
+   "energie_normal_kwh": 0.16,
+   "origine_puissance": "saisie",
+   "source": "exemple synthétique",
+   "confiance": "ESTIMÉ"
+  },
+  {
+   "designation": "Pompe de surface",
+   "quantite": 1,
+   "puissance_w": 750.0,
+   "pf": 0.8,
+   "heures": {
+    "modere": 0.5,
+    "normal": 1.0,
+    "intensif": 1.5
+   },
+   "taux_marche": 1.0,
+   "energie_normal_kwh": 0.75,
+   "origine_puissance": "saisie",
+   "source": "exemple synthétique",
+   "confiance": "À VÉRIFIER"
+  }
+ ],
+ "hypotheses": {
+  "_avertissement": "PROJET FICTIF de démonstration et de test. Matériels SYNTHÉTIQUES (aucune référence commerciale réelle). Irradiation à remplacer par PVGIS / Global Solar Atlas pour un vrai projet.",
+  "projet": {
+   "id": "SS-2026-000",
+   "type_projet": "commerce",
+   "lieu": "fictif"
+  },
+  "general": {
+   "heure_debut_solaire": {
+    "valeur": 7,
+    "statut": "ESTIMÉ",
+    "source": "hypothèse"
+   },
+   "heure_fin_solaire": {
+    "valeur": 17,
+    "statut": "ESTIMÉ",
+    "source": "hypothèse"
+   },
+   "marge_onduleur": {
+    "valeur": 0.2,
+    "statut": "ESTIMÉ",
+    "source": "réserve unique sur pointe probable"
+   }
+  },
+  "pv": {
+   "hsp_moyenne_h": {
+    "valeur": 5.0,
+    "statut": "À VÉRIFIER",
+    "source": "valeur d'exemple — remplacer par PVGIS"
+   },
+   "hsp_defavorable_h": {
+    "valeur": 3.5,
+    "statut": "À VÉRIFIER",
+    "source": "valeur d'exemple — mois le plus défavorable PVGIS"
+   },
+   "pr": {
+    "valeur": 0.75,
+    "statut": "ESTIMÉ",
+    "source": "chaleur, salissures, câbles, MPPT, onduleur"
+   },
+   "t_cellule_min_c": {
+    "valeur": 15,
+    "statut": "ESTIMÉ",
+    "source": "matin frais"
+   },
+   "t_cellule_max_c": {
+    "valeur": 70,
+    "statut": "ESTIMÉ",
+    "source": "toiture tôle, plein soleil"
+   }
+  },
+  "batterie": {
+   "dod": {
+    "valeur": 0.9,
+    "statut": "ESTIMÉ",
+    "source": "LiFePO4, à confirmer fiche"
+   },
+   "rendement_conversion": {
+    "valeur": 0.92,
+    "statut": "ESTIMÉ",
+    "source": "décharge batterie → AC"
+   },
+   "f_temperature": {
+    "valeur": 0.97,
+    "statut": "ESTIMÉ",
+    "source": "local chaud"
+   },
+   "f_vieillissement": {
+    "valeur": 0.9,
+    "statut": "ESTIMÉ",
+    "source": "fin de vie de dimensionnement"
+   },
+   "reserve": {
+    "valeur": 0.1,
+    "statut": "ESTIMÉ",
+    "source": "réserve de sécurité"
+   },
+   "rendement_aller_retour": {
+    "valeur": 0.9,
+    "statut": "ESTIMÉ",
+    "source": "charge + décharge, côté PV"
+   }
+  },
+  "variantes": [
+   {
+    "nom": "A — économique fiable",
+    "scenario": "normal",
+    "n_serie": 5,
+    "nuits_autonomie": 1,
+    "module": {
+     "reference": "MODULE-SYNTH-550",
+     "pmax_w": 550,
+     "voc_v": 49.9,
+     "vmp_v": 41.9,
+     "isc_a": 14.0,
+     "imp_a": 13.13,
+     "coef_voc_pct": -0.26,
+     "coef_vmp_pct": -0.34,
+     "coef_isc_pct": 0.048,
+     "longueur_m": 2.278,
+     "largeur_m": 1.134
+    },
+    "mppt": {
+     "v_dc_max": 500,
+     "v_mppt_min": 120,
+     "v_mppt_max": 450,
+     "v_demarrage": 150,
+     "i_entree_max_a": 18,
+     "isc_max_a": 22
+    },
+    "onduleur": {
+     "reference": "OND-HYB-SYNTH-6K",
+     "p_nominale_kw": 6,
+     "s_nominale_kva": 6,
+     "phases": 1,
+     "surcharge_kva": 12,
+     "duree_surcharge_s": 5,
+     "rendement": 0.95,
+     "p_pv_max_kw": 8,
+     "nb_mppt": 2
+    },
+    "batterie": {
+     "reference": "BAT-LFP-SYNTH-5K",
+     "tension_nominale_v": 51.2,
+     "capacite_ah": 100,
+     "tension_min_v": 44.8,
+     "courant_continu_max_a": 100,
+     "dod_max": 0.9,
+     "n_max_parallele": 8
+    }
+   },
+   {
+    "nom": "B — équilibrée",
+    "scenario": "intensif",
+    "n_serie": 5,
+    "nuits_autonomie": 1,
+    "module": {
+     "reference": "MODULE-SYNTH-550",
+     "pmax_w": 550,
+     "voc_v": 49.9,
+     "vmp_v": 41.9,
+     "isc_a": 14.0,
+     "imp_a": 13.13,
+     "coef_voc_pct": -0.26,
+     "coef_vmp_pct": -0.34,
+     "coef_isc_pct": 0.048,
+     "longueur_m": 2.278,
+     "largeur_m": 1.134
+    },
+    "mppt": {
+     "v_dc_max": 500,
+     "v_mppt_min": 120,
+     "v_mppt_max": 450,
+     "v_demarrage": 150,
+     "i_entree_max_a": 18,
+     "isc_max_a": 22
+    },
+    "onduleur": {
+     "reference": "OND-HYB-SYNTH-8K",
+     "p_nominale_kw": 8,
+     "s_nominale_kva": 8,
+     "phases": 1,
+     "surcharge_kva": 16,
+     "duree_surcharge_s": 5,
+     "rendement": 0.95,
+     "p_pv_max_kw": 10.4,
+     "nb_mppt": 2
+    },
+    "batterie": {
+     "reference": "BAT-LFP-SYNTH-5K",
+     "tension_nominale_v": 51.2,
+     "capacite_ah": 100,
+     "tension_min_v": 44.8,
+     "courant_continu_max_a": 100,
+     "dod_max": 0.9,
+     "n_max_parallele": 8
+    }
+   }
+  ]
+ }
+}
