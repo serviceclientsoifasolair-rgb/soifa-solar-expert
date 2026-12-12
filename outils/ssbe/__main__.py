@@ -66,6 +66,10 @@ def main(argv=None) -> int:
     sp.add_parser("integrite")
     sp.add_parser("file")
     q = sp.add_parser("controle-client"); q.add_argument("chemin")
+    h = sp.add_parser("empreintes", help="empreintes de contenu (SHA-256 par table et objet de schéma)")
+    g = h.add_mutually_exclusive_group(required=True)
+    g.add_argument("--sqlite"); g.add_argument("--d1", choices=["essai", "production"])
+    h.add_argument("--sortie"); h.add_argument("--comparer", help="relevé JSON de référence")
 
     a = ap.parse_args(argv)
     try:
@@ -94,6 +98,22 @@ def _executer(a) -> int:
             print(f"{f}:\n  " + "\n  ".join(t))
         print("AUCUNE DONNÉE CONFIDENTIELLE DÉTECTÉE" if not r else f"{len(r)} FICHIER(S) À CORRIGER")
         return 1 if r else 0
+
+    if a.cmd == "empreintes":
+        from . import empreintes as E
+        if a.sqlite:
+            rel = E.depuis_sqlite(a.sqlite)
+        else:
+            from .sync import D1
+            rel = E.empreintes(D1(a.d1).requete)  # lecture seule
+        if a.sortie:
+            Path(a.sortie).write_text(json.dumps(rel, indent=1), encoding="utf-8")
+        if a.comparer:
+            d = E.comparer(json.loads(Path(a.comparer).read_text(encoding="utf-8")), rel)
+            print(json.dumps(d, ensure_ascii=False, indent=1))
+            return 1 if any(d.values()) else 0
+        print(f"{len(rel['tables'])} tables, {len(rel['schema'])} objets de schéma")
+        return 0
 
     reg = Registre(a.donnees)
     champs = lambda noms: {n: getattr(a, n) for n in noms if getattr(a, n, None)}  # noqa: E731

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from outils.ssbe import confidentialite, etude, pilotage, sync
-from outils.ssbe.registre import EnregistrementEchoue, Registre
+from outils.ssbe.registre import migrations_a_appliquer, EnregistrementEchoue, Registre
 
 EXEMPLE = Path(__file__).resolve().parents[1] / "projects" / "SS-2026-000"
 
@@ -157,24 +157,38 @@ def test_projets_similaires(reg, dossier):
 
 
 class FauxD1:
-    def __init__(self, echec_sur=None):
-        self.sql, self.echec_sur = [], echec_sur
+    """Cible distante simulée par une VRAIE base SQLite portant les mêmes migrations que D1."""
+    def __init__(self, echec_sur=None, alterer=False):
+        self.sql, self.echec_sur, self.alterer = [], echec_sur, alterer
+        self.db = sqlite3.connect(":memory:")
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA foreign_keys = ON")
+        for m in migrations_a_appliquer():
+            self.db.executescript(m.read_text(encoding="utf-8"))
 
     def requete(self, sql, params=None):
-        if sql.startswith("SELECT name"):
-            return [{"name": "be_dossiers"}]
-        if self.echec_sur and self.echec_sur in sql:
+        if self.echec_sur and self.echec_sur in sql and not sql.startswith("SELECT"):
             raise RuntimeError("réseau indisponible")
         self.sql.append(sql)
-        return []
+        try:
+            with self.db:
+                lignes = [dict(r) for r in self.db.execute(sql, params or [])]
+        except sqlite3.Error as e:
+            raise RuntimeError(str(e)) from e
+        if self.alterer and sql.startswith("SELECT * FROM be_etudes"):
+            for ligne in lignes:
+                ligne["donnees"] = "{}"  # simule une écriture distante tronquée
+        return lignes
 
 
 def test_sync_simulation_puis_echec_conserve_puis_reprise(reg, dossier):
     sim = sync.synchroniser(reg, appliquer=False)
     assert sim["simulation"] and sim["a_envoyer"] >= 3
-    b = sync.synchroniser(reg, appliquer=True, client=FauxD1(echec_sur="be_statuts_historique"))
+    cible = FauxD1(echec_sur="be_statuts_historique")
+    b = sync.synchroniser(reg, appliquer=True, client=cible)
     assert b["echecs"] and reg.file_attente()  # rien de perdu
-    b2 = sync.synchroniser(reg, appliquer=True, client=FauxD1())
+    cible.echec_sur = None  # le réseau revient
+    b2 = sync.synchroniser(reg, appliquer=True, client=cible)
     assert not b2["echecs"] and reg.file_attente() == []
 
 
@@ -190,9 +204,10 @@ def test_migration_identique_a_celle_de_la_plateforme(tmp_path):
 
 def test_replace_ne_peut_pas_ecraser_une_version(reg, dossier):
     a = reg.enregistrer_etude(dossier, "claude_code", "PRÉ-ÉTUDE", "initiale", {"synthese": {}})
-    reg.db.execute("INSERT OR REPLACE INTO be_etudes (id, version, dossier_id, auteur, date, statut, raison_version, "
-                   "donnees, empreinte) VALUES (?, 1, ?, 'x', 'x', 'x', 'x', '{\"falsifie\": 1}', 'x')",
-                   (a.cle.split("/")[0], dossier))
+    with pytest.raises(sqlite3.IntegrityError, match="conflit refusé"):
+        reg.db.execute("INSERT OR REPLACE INTO be_etudes (id, version, dossier_id, auteur, date, statut, raison_version, "
+                       "donnees, empreinte) VALUES (?, 1, ?, 'x', 'x', 'x', 'x', '{\"falsifie\": 1}', 'x')",
+                       (a.cle.split("/")[0], dossier))
     assert "falsifie" not in reg.db.execute("SELECT donnees FROM be_etudes").fetchone()[0]
     assert reg.verifier_integrite() == []
     with pytest.raises(sqlite3.DatabaseError):

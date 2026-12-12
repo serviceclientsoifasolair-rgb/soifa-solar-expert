@@ -25,6 +25,12 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
 MIGRATIONS = RACINE / "plateforme" / "migrations"
+
+
+def migrations_a_appliquer() -> list[Path]:
+    return sorted(p for p in MIGRATIONS.glob("*.sql") if not p.name.endswith(".retour.sql"))
+
+
 DEFAUT_DONNEES = Path(os.environ.get("SSBE_DONNEES", RACINE / "donnees"))
 
 STATUTS = [
@@ -58,6 +64,11 @@ def maintenant() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def maintenant_precis() -> str:
+    """Horodatage à la milliseconde : chaque modification d'une fiche doit renouveler maj_le (migration 0003)."""
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
 def empreinte(obj) -> str:
     txt = obj if isinstance(obj, str) else json.dumps(obj, ensure_ascii=False, sort_keys=True, default=str)
     return hashlib.sha256(txt.encode("utf-8")).hexdigest()
@@ -80,8 +91,19 @@ class Registre:
         self.db = sqlite3.connect(self.chemin_db)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys = ON")
-        for sql in sorted(MIGRATIONS.glob("*.sql")):
+        self._migrer()
+
+    def _migrer(self) -> None:
+        """Applique UNE SEULE FOIS chaque migration (jamais les scripts *.retour.sql de retour arrière)."""
+        self.db.execute("CREATE TABLE IF NOT EXISTS be_migrations (nom TEXT PRIMARY KEY NOT NULL, appliquee_le "
+                        "TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')))")
+        faites = {r[0] for r in self.db.execute("SELECT nom FROM be_migrations")}
+        for sql in migrations_a_appliquer():
+            if sql.name in faites:
+                continue
             self.db.executescript(sql.read_text(encoding="utf-8"))
+            with self.db:
+                self.db.execute("INSERT OR IGNORE INTO be_migrations(nom) VALUES (?)", (sql.name,))
 
     # -- outils internes --------------------------------------------------------------------
     def _prochain(self, prefixe: str, table: str, colonne: str) -> str:
@@ -152,23 +174,38 @@ class Registre:
         acc = self._inserer("be_dossiers", valeurs, ("id",), None, None)
         with self.db:
             h = {"dossier_id": ident, "ancien": None, "nouveau": valeurs.get("statut", "nouvelle_demande"),
-                 "raison": "création du dossier", "auteur": champs.get("responsable") or "systeme"}
-            self.db.execute("INSERT INTO be_statuts_historique (dossier_id, ancien, nouveau, raison, auteur) "
-                            "VALUES (:dossier_id,:ancien,:nouveau,:raison,:auteur)", h)
+                 "raison": "création du dossier", "auteur": champs.get("responsable") or "systeme",
+                 "date": maintenant()}
+            self.db.execute("INSERT INTO be_statuts_historique (dossier_id, ancien, nouveau, raison, auteur, date) "
+                            "VALUES (:dossier_id,:ancien,:nouveau,:raison,:auteur,:date)", h)
             self._file("be_statuts_historique", ident, "insert", h)
         return ident, acc
 
+    MODIFIABLES = {
+        "be_clients": None, "be_dossiers": None,
+        "be_documents": {"categorie", "type_mime", "taille", "media_id", "confidentiel", "visible_client"},
+    }
+
     def modifier(self, table: str, ident: str, raison: str, **champs) -> None:
-        if table not in ("be_clients", "be_dossiers"):
-            raise EnregistrementEchoue("Seules les fiches client/dossier sont modifiables ; versionner le reste")
-        if not raison:
+        """Modifie une fiche modifiable ; l'ancienne valeur ET la raison sont historisées par trigger."""
+        if table not in self.MODIFIABLES:
+            raise EnregistrementEchoue("Seules les fiches client/dossier/document sont modifiables ; versionner le reste")
+        if not raison or not raison.strip():
             raise EnregistrementEchoue("Raison de la modification obligatoire")
-        sets = ", ".join(f"{k} = ?" for k in champs) + ", maj_le = ?"
-        with self.db:
-            self.db.execute(f"UPDATE {table} SET {sets} WHERE id = ?", [*champs.values(), maintenant(), ident])
-            self.db.execute("UPDATE be_historique SET raison = ? WHERE id = (SELECT MAX(id) FROM be_historique "
-                            "WHERE table_nom = ? AND element_id = ?) AND raison IS NULL", (raison, table, ident))
-            self._file(table, ident, "update", {"id": ident, "set": champs, "raison": raison})
+        permis = self.MODIFIABLES[table]
+        if permis is not None and set(champs) - permis:
+            raise EnregistrementEchoue(f"Champs non modifiables pour {table} : {sorted(set(champs) - permis)}")
+        sets = ", ".join(f"{k} = ?" for k in champs) + ", maj_le = ?, raison_modif = ?"
+        maj = maintenant_precis()
+        try:
+            with self.db:
+                cur = self.db.execute(f"UPDATE {table} SET {sets} WHERE id = ?",
+                                      [*champs.values(), maj, raison, ident])
+                if cur.rowcount != 1:
+                    raise EnregistrementEchoue(f"{table} {ident} : fiche introuvable")
+                self._file(table, ident, "update", {"id": ident, "set": champs, "raison": raison, "maj_le": maj})
+        except sqlite3.Error as e:
+            raise EnregistrementEchoue(f"{table} {ident} : {e}") from e
 
     def changer_statut(self, dossier_id: str, nouveau: str, auteur: str, raison: str = "") -> None:
         if nouveau not in STATUTS:
@@ -178,9 +215,9 @@ class Registre:
             raise EnregistrementEchoue(f"Dossier inconnu : {dossier_id}")
         with self.db:
             h = {"dossier_id": dossier_id, "ancien": ancien["statut"], "nouveau": nouveau,
-                 "raison": raison, "auteur": auteur}
-            self.db.execute("INSERT INTO be_statuts_historique (dossier_id, ancien, nouveau, raison, auteur) "
-                            "VALUES (:dossier_id,:ancien,:nouveau,:raison,:auteur)", h)
+                 "raison": raison, "auteur": auteur, "date": maintenant()}
+            self.db.execute("INSERT INTO be_statuts_historique (dossier_id, ancien, nouveau, raison, auteur, date) "
+                            "VALUES (:dossier_id,:ancien,:nouveau,:raison,:auteur,:date)", h)
             self._file("be_statuts_historique", dossier_id, "insert", h)
         self.modifier("be_dossiers", dossier_id, raison or f"statut {nouveau}", statut=nouveau)
 
@@ -273,10 +310,11 @@ class Registre:
         return acc
 
     def statut_devis(self, numero: str, version: int, statut: str, auteur: str, raison: str = "") -> None:
-        h = {"numero": numero, "version": version, "statut": statut, "auteur": auteur, "raison": raison}
+        h = {"numero": numero, "version": version, "statut": statut, "auteur": auteur, "raison": raison,
+             "date": maintenant()}
         with self.db:
-            self.db.execute("INSERT INTO be_devis_statuts (numero, version, statut, auteur, raison) "
-                            "VALUES (:numero,:version,:statut,:auteur,:raison)", h)
+            self.db.execute("INSERT INTO be_devis_statuts (numero, version, statut, auteur, raison, date) "
+                            "VALUES (:numero,:version,:statut,:auteur,:raison,:date)", h)
             self._file("be_devis_statuts", f"{numero}/{version}", "insert", h)
 
     def ajouter_contribution(self, dossier_id: str, agent: str, type_: str, resume: str, contenu: str,
@@ -321,8 +359,8 @@ class Registre:
             "dossier": d,
             "kits": q("SELECT * FROM be_vue_client_kits WHERE dossier_id=?", dossier_id),
             "devis": q("SELECT * FROM be_vue_client_devis WHERE dossier_id=?", dossier_id),
-            "documents": q("SELECT id, categorie, nom_original FROM be_documents "
-                           "WHERE dossier_id=? AND visible_client=1 AND confidentiel=0", dossier_id),
+            "documents": q("SELECT id, categorie, nom_original FROM be_vue_client_documents WHERE dossier_id=?",
+                           dossier_id),
             "echanges": q("SELECT date, sens, resume FROM be_echanges WHERE dossier_id=? AND confidentiel=0",
                           dossier_id),
         }

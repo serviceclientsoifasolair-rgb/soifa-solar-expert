@@ -17,7 +17,7 @@ import os
 import urllib.error
 import urllib.request
 
-from .registre import Registre, maintenant
+from .registre import Registre, maintenant, maintenant_precis
 
 API = "https://api.cloudflare.com/client/v4/accounts/{compte}/d1/database/{db}/query"
 TABLES_AUTORISEES = {
@@ -44,7 +44,12 @@ class D1:
             with urllib.request.urlopen(req, timeout=30) as r:
                 d = json.load(r)
         except urllib.error.HTTPError as e:
-            raise RuntimeError(f"HTTP {e.code} : {e.read()[:300]!r}") from e
+            brut = e.read().decode("utf-8", "replace")
+            try:
+                messages = "; ".join(x.get("message", "") for x in json.loads(brut).get("errors", []))
+            except ValueError:
+                messages = brut[:300]
+            raise RuntimeError(f"HTTP {e.code} : {messages}") from e
         if not d.get("success"):
             raise RuntimeError(str(d.get("errors")))
         return d["result"][0]["results"]
@@ -61,8 +66,40 @@ def sql_operation(table: str, operation: str, charge: dict) -> tuple[str, list]:
     if operation == "update":
         champs = charge["set"]
         sets = ", ".join(f"{k} = ?" for k in champs)
-        return f"UPDATE {table} SET {sets}, maj_le = ? WHERE id = ?", [*champs.values(), maintenant(), charge["id"]]
+        return (f"UPDATE {table} SET {sets}, maj_le = ?, raison_modif = ? WHERE id = ?",
+                [*champs.values(), charge.get("maj_le") or maintenant_precis(), charge["raison"], charge["id"]])
     raise ValueError(f"Opération inconnue : {operation}")
+
+
+CLES = {"be_etudes": ("id", "version"), "be_kits": ("id", "version"), "be_kits_interne": ("kit_id", "version"),
+        "be_devis": ("numero", "version")}
+AUTO = {"be_statuts_historique", "be_devis_statuts"}  # identifiant auto : relecture par contenu complet
+
+
+def relecture_distante(client: "D1", table: str, operation: str, charge: dict) -> None:
+    """Relit la ligne sur la cible et la compare à ce qui a été envoyé. Lève une erreur si non conforme :
+    aucune opération n'est marquée « synchronisée » sans cette confirmation."""
+    if operation == "update":
+        cles, attendu = ("id",), {"id": charge["id"], **charge["set"], "raison_modif": charge["raison"]}
+        if charge.get("maj_le"):
+            attendu["maj_le"] = charge["maj_le"]
+    elif table in AUTO:
+        cles, attendu = tuple(charge), charge
+    else:
+        cles, attendu = CLES.get(table, ("id",)), charge
+    where = " AND ".join(f"{c} IS ?" for c in cles)
+    lignes = client.requete(f"SELECT * FROM {table} WHERE {where}", [attendu[c] for c in cles])
+    if len(lignes) != 1:
+        raise RuntimeError(f"relecture distante : {len(lignes)} ligne(s) trouvée(s) au lieu de 1")
+    ligne = lignes[0]
+    for k, v in attendu.items():
+        r = ligne.get(k)
+        if isinstance(v, float) or isinstance(r, float):
+            ok = v is not None and r is not None and abs(float(v) - float(r)) <= 1e-9 * max(1.0, abs(float(v)))
+        else:
+            ok = r == v
+        if not ok:
+            raise RuntimeError(f"relecture distante : {k} diffère")
 
 
 def synchroniser(reg: Registre, cible: str = "essai", appliquer: bool = False, client: D1 | None = None) -> dict:
@@ -80,7 +117,19 @@ def synchroniser(reg: Registre, cible: str = "essai", appliquer: bool = False, c
     for o in file:
         try:
             sql, params = sql_operation(o["table_nom"], o["operation"], json.loads(o["charge"]))
-            client.requete(sql, params)
+            charge = json.loads(o["charge"])
+            try:
+                client.requete(sql, params)
+            except Exception as erreur_ecriture:
+                # rejeu d'une opération déjà appliquée mais non confirmée : acceptée SEULEMENT si la relecture
+                # distante montre exactement le contenu envoyé ; sinon l'erreur d'origine est consignée
+                try:
+                    relecture_distante(client, o["table_nom"], o["operation"], charge)
+                except Exception:
+                    raise erreur_ecriture from None
+                bilan.setdefault("deja_presents", []).append(o["id"])
+            else:
+                relecture_distante(client, o["table_nom"], o["operation"], charge)
             with reg.db:
                 reg.db.execute("UPDATE be_file_sync SET etat='synchronise', synchronise_le=?, tentatives=tentatives+1 "
                                "WHERE id=?", (maintenant(), o["id"]))
