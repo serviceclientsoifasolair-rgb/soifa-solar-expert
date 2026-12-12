@@ -186,3 +186,22 @@ def test_controle_confidentialite():
 def test_migration_identique_a_celle_de_la_plateforme(tmp_path):
     """Le schéma s'applique deux fois sans erreur (idempotent, IF NOT EXISTS)."""
     Registre(tmp_path / "a"); Registre(tmp_path / "a")
+
+
+def test_replace_ne_peut_pas_ecraser_une_version(reg, dossier):
+    a = reg.enregistrer_etude(dossier, "claude_code", "PRÉ-ÉTUDE", "initiale", {"synthese": {}})
+    reg.db.execute("INSERT OR REPLACE INTO be_etudes (id, version, dossier_id, auteur, date, statut, raison_version, "
+                   "donnees, empreinte) VALUES (?, 1, ?, 'x', 'x', 'x', 'x', '{\"falsifie\": 1}', 'x')",
+                   (a.cle.split("/")[0], dossier))
+    assert "falsifie" not in reg.db.execute("SELECT donnees FROM be_etudes").fetchone()[0]
+    assert reg.verifier_integrite() == []
+    with pytest.raises(sqlite3.DatabaseError):
+        reg.db.execute("UPDATE be_statuts SET libelle='x' WHERE code='archive'")
+
+
+def test_renvoi_synchronisation_idempotent(reg, dossier):
+    sync.synchroniser(reg, appliquer=True, client=FauxD1())
+    ligne = reg.db.execute("SELECT charge FROM be_file_sync WHERE table_nom='be_dossiers'").fetchone()[0]
+    sql, params = sync.sql_operation("be_dossiers", "insert", json.loads(ligne))
+    reg.db.execute(sql, params)  # renvoi d'un enregistrement existant : sans effet, sans erreur
+    assert reg.db.execute("SELECT COUNT(*) FROM be_dossiers").fetchone()[0] == 1
